@@ -1240,3 +1240,30 @@ body {
   font-weight: bold;
   margin-right: 10px;
 }
+
+.ht-swiper-button-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swiper-button-prev {
+  left: 10px;
+}
+
+.swiper-button-next {
+  right: 10px;
+}
+
+.ht-swiper-button-nav i {
+  font-size: 24px;
+  font-weight: bold;
+}

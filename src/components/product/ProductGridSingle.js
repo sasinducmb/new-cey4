@@ -9,6 +9,13 @@ import ProductModal from "./ProductModal";
 import { addToCart } from "../../store/slices/cart-slice";
 import { addToWishlist } from "../../store/slices/wishlist-slice";
 
+/** Universal image resolver */
+const resolveImage = (img) => {
+  if (!img) return "";
+  if (img.startsWith("http")) return img; // Cloudinary/CDN
+  return `${process.env.REACT_APP_BACKEND_URL}/${img.replace(/\\/g, "/")}`;
+};
+
 const ProductGridSingle = ({
   product,
   currency,
@@ -18,7 +25,10 @@ const ProductGridSingle = ({
   spaceBottomClass
 }) => {
   const [modalShow, setModalShow] = useState(false);
-  const discountedPrice = getDiscountPrice(product.price.basePrice, product.discount);
+  const discountedPrice = getDiscountPrice(
+    product.price.basePrice,
+    product.discount
+  );
   const finalProductPrice = +(product.price.basePrice * currency.currencyRate).toFixed(2);
   const finalDiscountedPrice = +(
     discountedPrice * currency.currencyRate
@@ -27,108 +37,64 @@ const ProductGridSingle = ({
 
   return (
     <Fragment>
-      <div className={clsx('product-wrap', spaceBottomClass)}>
+      <div className={clsx("product-wrap", spaceBottomClass)}>
         <div className="product-img">
-        <Link to={`${process.env.REACT_APP_MAIN_URL}/product/${product._id}`}>
-        <img
-            className="default-img"
-            src={`${process.env.REACT_APP_BACKEND_URL}/${product.mainImage.replace(/\\/g, '/')}`}
-            alt=""
-          />
-          {product.additionalImages && product.additionalImages.length > 0 ? (
+          <Link to={`${process.env.REACT_APP_MAIN_URL}/product/${product._id}`}>
             <img
-              className="hover-img"
-              src={`${process.env.REACT_APP_BACKEND_URL}/${product.additionalImages[0].replace(/\\/g, '/')}`}
-              alt=""
+              className="default-img"
+              src={resolveImage(product.mainImage)}
+              alt={product.name}
             />
-          ) : (
-            ''
-          )}
+            {product.additionalImages && product.additionalImages.length > 0 && (
+              <img
+                className="hover-img"
+                src={resolveImage(product.additionalImages[0])}
+                alt={product.name}
+              />
+            )}
           </Link>
-          {product.discount? (
+
+          {product.discount && (
             <div className="product-img-badges">
-              {product.discount ? (
-                <span className="pink">-{product.discount}%</span>
-              ) : (
-                ''
-              )}
-              {product.new ? <span className="purple">New</span> : ''}
+              <span className="pink">-{product.discount}%</span>
+              {product.new && <span className="purple">New</span>}
             </div>
-          ) : (
-            ''
           )}
 
           <div className="product-action">
             <div className="pro-same-action pro-wishlist">
               <button
-                className={wishlistItem !== undefined ? 'active' : ''}
+                className={wishlistItem !== undefined ? "active" : ""}
                 disabled={wishlistItem !== undefined}
                 title={
                   wishlistItem !== undefined
-                    ? 'Added to wishlist'
-                    : 'Add to wishlist'
+                    ? "Added to wishlist"
+                    : "Add to wishlist"
                 }
                 onClick={() => dispatch(addToWishlist(product))}
               >
                 <i className="pe-7s-like" />
               </button>
             </div>
-            <div className="pro-same-action pro-cart">
-              {/* {product.affiliateLink ? (
-                <a
-                  href={product.affiliateLink}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {" "}
-                  Buy now{" "}
-                </a>
-              ) : product.variation && product.variation.length >= 1 ? (
-                <Link to={`${process.env.PUBLIC_URL}/product/${product.id}`}>
-                  Select Option
-                </Link>
-              ) : product.stock && product.stock > 0 ? (
-                <button
-                  onClick={() => dispatch(addToCart(product))}
-                  className={
-                    cartItem !== undefined && cartItem.quantity > 0
-                      ? "active"
-                      : ""
-                  }
-                  disabled={cartItem !== undefined && cartItem.quantity > 0}
-                  title={
-                    cartItem !== undefined ? "Added to cart" : "Add to cart"
-                  }
-                >
-                  {" "}
-                  <i className="pe-7s-cart"></i>{" "}
-                  {cartItem !== undefined && cartItem.quantity > 0
-                    ? "Added"
-                    : "Add to cart"}
-                </button>
-              ) : (
-                <button disabled className="active">
-                  Out of Stock
-                </button>
-              )} */}
 
+            <div className="pro-same-action pro-cart">
               <button
                 onClick={() => dispatch(addToCart(product))}
                 className={
                   cartItem !== undefined && cartItem.quantity > 0
-                    ? 'active'
-                    : ''
+                    ? "active"
+                    : ""
                 }
                 disabled={cartItem !== undefined && cartItem.quantity > 0}
-                title={cartItem !== undefined ? 'Added to cart' : 'Add to cart'}
+                title={cartItem !== undefined ? "Added to cart" : "Add to cart"}
               >
-                {' '}
-                <i className="pe-7s-cart"></i>{' '}
+                <i className="pe-7s-cart"></i>{" "}
                 {cartItem !== undefined && cartItem.quantity > 0
-                  ? 'Added'
-                  : 'Add to cart'}
+                  ? "Added"
+                  : "Add to cart"}
               </button>
             </div>
+
             <div className="pro-same-action pro-quickview">
               <button title="Quick View" onClick={() => setModalShow(true)}>
                 <i className="pe-7s-look" />
@@ -136,34 +102,36 @@ const ProductGridSingle = ({
             </div>
           </div>
         </div>
+
         <div className="product-content text-center">
           <h3>
-            <Link to={process.env.PUBLIC_URL + '/product/' + product._id}>
+            <Link to={`${process.env.REACT_APP_MAIN_URL}/product/${product._id}`}>
               {product.name}
             </Link>
           </h3>
-          {product.rating && product.rating > 0 ? (
+
+          {product.rating > 0 && (
             <div className="product-rating">
               <Rating ratingValue={product.rating} />
             </div>
-          ) : (
-            ''
           )}
+
           <div className="product-price">
             {discountedPrice !== null ? (
               <Fragment>
-                <span>{currency.currencySymbol + finalDiscountedPrice}</span>{' '}
+                <span>{currency.currencySymbol + finalDiscountedPrice}</span>{" "}
                 <span className="old">
                   {currency.currencySymbol + finalProductPrice}
                 </span>
               </Fragment>
             ) : (
-              <span>{currency.currencySymbol + finalProductPrice} </span>
+              <span>{currency.currencySymbol + finalProductPrice}</span>
             )}
           </div>
         </div>
       </div>
-      {/* product modal */}
+
+      {/* Product modal */}
       <ProductModal
         show={modalShow}
         onHide={() => setModalShow(false)}
@@ -185,7 +153,6 @@ ProductGridSingle.propTypes = {
   wishlistItem: PropTypes.shape({}),
   currency: PropTypes.shape({}),
   product: PropTypes.shape({}),
-  sliderClassName: PropTypes.string,
   spaceBottomClass: PropTypes.string,
 };
 
