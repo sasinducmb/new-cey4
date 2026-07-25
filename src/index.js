@@ -12,6 +12,9 @@ import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
 import "./assets/scss/style.scss";
 import "./assets/css/newui.css";
+import "./assets/css/auth-redesign.css";
+import "./assets/css/navbar-redesign.css";
+import "./assets/css/home-redesign.css";
 import "./i18n";
 
 

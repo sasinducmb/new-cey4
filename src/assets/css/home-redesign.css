@@ -1,0 +1,747 @@
+/* =====================================================================
+   CEY4HUB — Home redesign: Hero carousel + Shop by Category
+   Scoped under .c4home.
+   ===================================================================== */
+
+.c4home {
+  --c4h-green: #325532;         /* hero background */
+  --c4h-green-deep: #23401f;
+  --c4h-accent: #8bc34a;        /* bright leaf green */
+  --c4h-green-dark: #2e7d32;    /* headings / active */
+  --c4h-orange: #f07c1c;
+  --c4h-orange-dark: #d96a10;
+  --c4h-tile: #e7efe1;
+  --c4h-tile-2: #eef4ea;
+  --c4h-ink: #24312a;
+  --c4h-muted: #6b7a70;
+  --c4h-line: #e2e8de;
+  --c4h-radius: 16px;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.c4home *, .c4home *::before, .c4home *::after { box-sizing: border-box; }
+
+/* Shared wide wrapper: small, balanced side margins that scale with the
+   viewport (instead of the narrow Bootstrap container). Keeps the hero
+   content and the Shop-by-Category section aligned. */
+.c4wide {
+  width: 100%;
+  max-width: 1860px;
+  margin: 0 auto;
+  padding: 0 3vw;
+}
+
+/* ------------------------------------------------------------------ *
+ * Hero carousel
+ * ------------------------------------------------------------------ */
+.c4hero {
+  position: relative;
+  background: var(--c4h-green);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 8px 0 0;
+}
+/* Full-bleed variant: green band spans the whole page width; the inner
+   content stays aligned to the site container. */
+.c4hero--full {
+  border-radius: 0;
+  margin: 0;
+  width: 100%;
+}
+.c4hero__viewport { overflow: hidden; }
+.c4hero__track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.c4hero__slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+}
+.c4hero__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 24px;
+  padding: 58px 0;
+  min-height: 400px;
+}
+.c4hero__content { color: #fff; }
+.c4hero__title {
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+  color: #16240d; /* dark charcoal-green, matches the reference banner */
+}
+.c4hero__subtitle {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--c4h-accent);
+  margin: 0 0 14px;
+}
+.c4hero__text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #dfe7db;
+  max-width: 440px;
+  margin: 0 0 22px;
+}
+.c4hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--c4h-orange);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 26px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.05s ease;
+  box-shadow: 0 10px 22px -10px rgba(240, 124, 28, 0.8);
+}
+.c4hero__btn:hover { background: var(--c4h-orange-dark); color: #fff; }
+.c4hero__btn:active { transform: translateY(1px); }
+
+.c4hero__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.c4hero__media img {
+  max-width: 100%;
+  max-height: 330px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Dots */
+.c4hero__dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+.c4hero__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+.c4hero__dot.is-active { background: #fff; width: 22px; border-radius: 5px; }
+
+/* ------------------------------------------------------------------ *
+ * Shop by Category
+ * ------------------------------------------------------------------ */
+.c4cat { padding: 44px 0 10px; }
+.c4cat__heading {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--c4h-green-dark);
+  margin: 0 0 26px;
+}
+
+.c4cat__layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* Promo card (left) */
+.c4promo {
+  position: relative;
+  border-radius: var(--c4h-radius);
+  overflow: hidden;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px;
+  background: #d9e6d2;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+}
+.c4promo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.15) 38%, rgba(30,50,30,0.35) 100%);
+  z-index: -1;
+}
+.c4promo__head { max-width: 260px; }
+.c4promo__title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1f3320;
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+.c4promo__btn {
+  display: inline-block;
+  background: #1f3320;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 11px 20px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.c4promo__btn:hover { background: #2e7d32; color: #fff; }
+
+.c4promo__products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.c4pcard {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -14px rgba(20, 50, 30, 0.4);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.c4pcard:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -14px rgba(20, 50, 30, 0.5); }
+.c4pcard__img {
+  aspect-ratio: 1 / 1;
+  background: #f4f6f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.c4pcard__img img { width: 100%; height: 100%; object-fit: cover; }
+.c4pcard__body { padding: 8px 10px 10px; }
+.c4pcard__price { font-size: 14px; font-weight: 700; color: var(--c4h-ink); }
+.c4pcard__old {
+  font-size: 11px;
+  color: #a2ac9f;
+  text-decoration: line-through;
+  margin-left: 5px;
+  font-weight: 500;
+}
+.c4pcard__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--c4h-muted);
+  margin-top: 3px;
+}
+.c4pcard__star { color: #f5a623; }
+
+/* Category grid (right) */
+.c4cat__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.c4tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--c4h-tile);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 16px 18px;
+  min-height: 128px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  overflow: hidden;
+}
+.c4tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -16px rgba(20, 50, 30, 0.45);
+  border-color: var(--c4h-green-dark);
+}
+.c4tile.is-active { border-color: var(--c4h-green-dark); background: var(--c4h-tile-2); }
+.c4tile__name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--c4h-ink);
+  line-height: 1.25;
+  flex: 1;
+}
+.c4tile__img {
+  flex: 0 0 auto;
+  width: 118px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.c4tile__img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* ------------------------------------------------------------------ *
+ * Stats banner + Bulk / Premium cards
+ * ------------------------------------------------------------------ */
+.c4stats { padding: 40px 0 10px; }
+.c4stats__banner {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+  padding: 30px 34px 34px;
+}
+.c4stats__banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(30, 52, 30, 0.86) 0%, rgba(30, 52, 30, 0.62) 55%, rgba(30, 52, 30, 0.80) 100%);
+}
+
+/* Top row: brand + features (left) and stats (right) */
+.c4stats__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.c4stats__brand { color: #fff; }
+.c4stats__logo {
+  height: 40px;
+  width: auto;
+  margin-bottom: 16px;
+  display: block;
+}
+.c4stats__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+}
+.c4stats__feature {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+  max-width: 120px;
+}
+
+.c4stats__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+}
+.c4stat__num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--c4h-accent);
+  line-height: 1.1;
+}
+.c4stat__label {
+  font-size: 14px;
+  color: #eef3ec;
+  line-height: 1.3;
+}
+
+/* Bulk / Premium card row */
+.c4stats__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.c4bpcard {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 20px 40px -22px rgba(15, 40, 20, 0.55);
+}
+.c4bpcard__title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--c4h-ink);
+  margin: 2px 0 16px;
+}
+.c4bpcard__row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.c4bp {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease;
+}
+.c4bp:hover { transform: translateY(-3px); }
+.c4bp__img {
+  aspect-ratio: 1 / 1;
+  background: #f4f6f2;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.c4bp__img img { width: 100%; height: 100%; object-fit: cover; }
+.c4bp__price {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c4h-ink);
+  margin-top: 9px;
+}
+.c4bp__old {
+  font-size: 12px;
+  color: #a2ac9f;
+  text-decoration: line-through;
+  margin-top: 1px;
+}
+
+@media (max-width: 991px) {
+  .c4stats__top { grid-template-columns: 1fr; }
+  .c4stats__cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .c4stats__features { gap: 20px; }
+  .c4stats__grid { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------------------------------------------ *
+ * New Arrivals (backend products, 2 rows)
+ * ------------------------------------------------------------------ */
+.c4na { padding: 46px 0 10px; }
+.c4na__head {
+  position: relative;
+  text-align: center;
+  margin-bottom: 26px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.c4na__title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--c4h-green-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.c4na__tag {
+  background: var(--c4h-green-dark);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+.c4na__viewall {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c4h-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.c4na__viewall:hover { color: var(--c4h-green-dark); }
+
+.c4na__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.c4na__card {
+  background: #e9f2e6;
+  border-radius: 14px;
+  padding: 12px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.c4na__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -18px rgba(20, 60, 30, 0.45);
+}
+
+.c4na__media {
+  position: relative;
+  height: 190px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Uniform white tile so product photos with baked-in white backgrounds
+     blend in seamlessly and every card looks balanced. */
+  background: #fff;
+  padding: 6px;
+}
+.c4na__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.c4na__badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--c4h-green-dark);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  z-index: 3;
+}
+/* Dim the image on hover so the Buy Now CTA stands out */
+.c4na__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 45, 25, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+  z-index: 1;
+}
+.c4na__card:hover .c4na__media::after { opacity: 1; visibility: visible; }
+.c4na__cart {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(180deg, #43a047, #2e7d32);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px -6px rgba(30, 90, 40, 0.9);
+  transition: transform 0.15s ease, background 0.2s ease;
+  z-index: 2;
+}
+.c4na__cart:hover { background: linear-gradient(180deg, #2e7d32, #1b5e20); transform: scale(1.06); }
+
+/* Buy Now — centered CTA that appears on hover */
+.c4na__buy {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, calc(-50% + 12px));
+  background: linear-gradient(180deg, #43a047, #2e7d32);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.22s ease;
+  z-index: 4;
+  box-shadow: 0 10px 20px -8px rgba(20, 80, 35, 0.85);
+}
+.c4na__card:hover .c4na__buy {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);
+}
+.c4na__buy:hover { background: linear-gradient(180deg, #2e7d32, #1b5e20); }
+/* fade the round cart out while Buy Now is shown, to avoid overlap */
+.c4na__card:hover .c4na__cart { opacity: 0; visibility: hidden; }
+
+.c4na__body { padding: 12px 4px 2px; }
+.c4na__name {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c4h-ink);
+  text-decoration: none;
+  margin-bottom: 5px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.c4na__name:hover { color: var(--c4h-green-dark); }
+.c4na__price { font-size: 15px; font-weight: 700; color: var(--c4h-ink); }
+.c4na__old {
+  font-size: 12px;
+  color: #a2ac9f;
+  text-decoration: line-through;
+  margin-left: 6px;
+  font-weight: 500;
+}
+.c4na__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--c4h-muted);
+  margin-top: 4px;
+}
+.c4na__star { color: #f5a623; }
+
+@media (max-width: 1200px) { .c4na__grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 900px) { .c4na__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 620px) { .c4na__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .c4na__viewall { position: static; transform: none; display: block; margin-top: 6px; }
+  .c4na__head { flex-direction: column; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Most Popular (green banner, white cards, BEST SELLER badge)
+ * ------------------------------------------------------------------ */
+.c4mp { padding: 12px 0 20px; }
+.c4mp__banner {
+  position: relative;
+  border-radius: 18px;
+  padding: 26px 30px 32px;
+  overflow: hidden;
+  background: radial-gradient(135% 130% at 22% 12%, #a7db6b 0%, #6cba50 42%, #2f7d34 100%);
+}
+.c4mp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.c4mp__title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.c4mp__viewall {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.c4mp__viewall:hover { color: #eafff0; }
+.c4mp__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+/* White cards + orange BEST SELLER badge inside the popular banner */
+.c4mp .c4na__card {
+  background: #fff;
+  box-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.45);
+}
+.c4mp .c4na__card:hover { box-shadow: 0 22px 40px -20px rgba(0, 0, 0, 0.55); }
+.c4mp .c4na__badge {
+  background: var(--c4h-orange);
+  font-size: 9px;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 1200px) { .c4mp__grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 900px) { .c4mp__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 620px) { .c4mp__grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ------------------------------------------------------------------ *
+ * More to Love (green cards, no badge, 2 rows) — reuses .c4na__grid
+ * ------------------------------------------------------------------ */
+.c4mtl { padding: 40px 0 24px; }
+.c4mtl__heading {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--c4h-green-dark);
+  margin: 0 0 26px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Values icon bar (slow right-to-left marquee)
+ * ------------------------------------------------------------------ */
+.c4bar {
+  overflow: hidden;
+  padding: 34px 0;
+  margin-top: 10px;
+  border-top: 1px solid var(--c4h-line);
+  border-bottom: 1px solid var(--c4h-line);
+}
+.c4bar__track {
+  display: flex;
+  width: max-content;
+  animation: c4barScroll 45s linear infinite;
+}
+.c4bar:hover .c4bar__track { animation-play-state: paused; }
+.c4bar__item {
+  flex: 0 0 auto;
+  width: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+.c4bar__item img {
+  height: 92px;
+  width: auto;
+  object-fit: contain;
+}
+@keyframes c4barScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 620px) {
+  .c4bar__item { width: 150px; }
+  .c4bar__item img { height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c4bar__track { animation: none; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Responsive
+ * ------------------------------------------------------------------ */
+@media (max-width: 991px) {
+  .c4cat__layout { grid-template-columns: 1fr; }
+  .c4promo { min-height: 360px; }
+  .c4hero__inner { padding: 28px 30px; }
+  .c4hero__title { font-size: 28px; }
+}
+@media (max-width: 767px) {
+  .c4hero__inner { grid-template-columns: 1fr; text-align: center; }
+  .c4hero__media { order: -1; }
+  .c4hero__text { margin-left: auto; margin-right: auto; }
+  .c4hero__media img { max-height: 200px; }
+  .c4cat__grid { grid-template-columns: 1fr; }
+  .c4tile__img { width: 100px; height: 84px; }
+}

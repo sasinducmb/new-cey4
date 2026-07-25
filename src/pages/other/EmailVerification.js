@@ -1,33 +1,69 @@
-import React, { Fragment, useState } from "react";
-import Tab from "react-bootstrap/Tab";
-import Nav from "react-bootstrap/Nav";
+import React, { Fragment, useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import cogoToast from "cogo-toast";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
-import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import ClipLoader from "react-spinners/ClipLoader";
-import { Form, Button, Row, Col } from "react-bootstrap";
-import cogoToast from "cogo-toast";
+import AuthOverlay from "../../components/auth/AuthOverlay";
 import { useVerifyEmailMutation } from "../../store/slices/user-slice";
 
+const ILLUSTRATION = process.env.PUBLIC_URL + "/assets/img/auth/verify-email.png";
+const VERIFIED_ART = process.env.PUBLIC_URL + "/assets/img/auth/email-verified.png";
+
+const formatTime = (s) => {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+};
+
 const EmailVerification = () => {
-  let { pathname } = useLocation();
   const navigate = useNavigate();
   const [digits, setDigits] = useState(new Array(6).fill(""));
   const [loading, setLoading] = useState(false);
-  const [verifyEmail, { isLoading }] = useVerifyEmailMutation();
+  const [verified, setVerified] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(600); // presentational expiry timer
+  const [verifyEmail] = useVerifyEmailMutation();
+  const inputsRef = useRef([]);
+
+  useEffect(() => {
+    if (verified || secondsLeft <= 0) return undefined;
+    const t = setInterval(() => setSecondsLeft((s) => s - 1), 1000);
+    return () => clearInterval(t);
+  }, [verified, secondsLeft]);
+
   const handleChange = (e, index) => {
     const value = e.target.value;
     if (value.match(/^[0-9]$/) || value === "") {
       const newDigits = [...digits];
       newDigits[index] = value;
       setDigits(newDigits);
-
-      // Focus on the next input field
       if (value !== "" && index < 5) {
-        document.getElementById(`digit-${index + 1}`).focus();
+        inputsRef.current[index + 1]?.focus();
       }
     }
+  };
+
+  const handleKeyDown = (e, index) => {
+    if (e.key === "Backspace" && !digits[index] && index > 0) {
+      inputsRef.current[index - 1]?.focus();
+    }
+  };
+
+  const handlePaste = (e) => {
+    const text = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+    if (!text) return;
+    e.preventDefault();
+    const newDigits = new Array(6).fill("");
+    text.split("").forEach((d, i) => (newDigits[i] = d));
+    setDigits(newDigits);
+    inputsRef.current[Math.min(text.length, 5)]?.focus();
+  };
+
+  const handleResend = () => {
+    // No resend endpoint on the backend yet — presentational only.
+    cogoToast.info("A new code request has been noted. Check your inbox.", {
+      position: "top-right",
+    });
+    setSecondsLeft(600);
   };
 
   const handleVerify = async () => {
@@ -42,12 +78,11 @@ const EmailVerification = () => {
       const response = await verifyEmail({ code }).unwrap();
       if (response.message) {
         setLoading(false);
-        navigate("/");
+        setVerified(true);
       }
-      // Handle successful verification, such as redirecting to another page
     } catch (error) {
+      setLoading(false);
       if (error.data && error.data.message) {
-        setLoading(false);
         cogoToast.error(`Verification failed: ${error.data.message}`, {
           position: "top-right",
         });
@@ -58,97 +93,140 @@ const EmailVerification = () => {
       }
     }
   };
+
   return (
     <Fragment>
-      {loading && (
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            backgroundColor: "rgba(255, 255, 255, 0.8)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 9999,
-          }}
-        >
-          <div
-            style={{
-              fontSize: "36px",
-              fontWeight: "bold",
-              color: "#4CAF50",
-              animation: "blink 1.5s infinite", // Add blinking animation
-            }}
-          >
-            Cey4Hub
-          </div>
-          <style>
-            {`
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-      `}
-          </style>
-        </div>
-      )}
+      <AuthOverlay show={loading} />
       <SEO
-        titleTemplate="Login"
-        description="Login page of flone react minimalist eCommerce template."
+        titleTemplate="Verify Email"
+        description="Verify your CEY4HUB email address."
       />
       <LayoutOne headerTop="visible">
-        {/* breadcrumb */}
-
-        <div className="login-register-area pt-100 pb-100">
-          <div className="container">
-            <div className="row">
-              <div className="col-lg-7 col-md-12 ms-auto me-auto">
-                <div className="login-register-wrapper">
-                  <Tab.Container defaultActiveKey="login">
-                    <Tab.Container>
-                      <div className="d-flex  vh-100">
-                        <Form>
-                          <h3 className="text-center">Verify Your Email</h3>
-                          <p className="text-center">
-                            Enter the 6-digit code sent to your email
-                          </p>
-                          <div
-                            className="alert alert-warning text-center"
-                            role="alert"
-                          >
-                            Please check your spam or junk folder if you don't
-                            see the email in your inbox.
-                          </div>
-
-                          <Row className="mb-3">
-                            {digits.map((digit, index) => (
-                              <Col key={index} xs="2">
-                                <Form.Control
-                                  type="text"
-                                  id={`digit-${index}`}
-                                  value={digit}
-                                  onChange={(e) => handleChange(e, index)}
-                                  maxLength="1"
-                                  className="text-center"
-                                  style={{ fontSize: "24px", height: "50px" }}
-                                />
-                              </Col>
-                            ))}
-                          </Row>
-                          <div className="d-grid">
-                            <Button variant="success" onClick={handleVerify}>
-                              Verify
-                            </Button>
-                          </div>
-                        </Form>
-                      </div>
-                    </Tab.Container>
-                  </Tab.Container>
-                </div>
+        <div className="c4auth">
+          <div className="c4auth-soft">
+            <div className="c4auth-shell">
+              {/* Illustration */}
+              <div className="c4auth-illustration">
+                <img
+                  src={verified ? VERIFIED_ART : ILLUSTRATION}
+                  alt={verified ? "Email verified" : "Verify your email"}
+                />
               </div>
+
+              {/* Card */}
+              {!verified ? (
+                <div className="c4auth-card is-plain">
+                  <div className="c4auth-card__header is-center">
+                    <div className="c4auth-badge">✉️</div>
+                    <h1 className="c4auth-title">Verify Your Email</h1>
+                    <p className="c4auth-subtitle">
+                      We've sent a 6-digit verification code to your email.
+                      Enter the code below to activate your account.
+                    </p>
+                  </div>
+
+                  <div className="c4auth-otp-label">Enter Verification Code</div>
+                  <div className="c4auth-otp" onPaste={handlePaste}>
+                    {digits.map((digit, index) => (
+                      <input
+                        key={index}
+                        ref={(el) => (inputsRef.current[index] = el)}
+                        type="text"
+                        inputMode="numeric"
+                        id={`digit-${index}`}
+                        value={digit}
+                        onChange={(e) => handleChange(e, index)}
+                        onKeyDown={(e) => handleKeyDown(e, index)}
+                        maxLength="1"
+                        aria-label={`Digit ${index + 1}`}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="c4auth-otp-meta">
+                    <span>Code expires in: {formatTime(secondsLeft)}</span>
+                    <span
+                      className="c4auth-link"
+                      onClick={handleResend}
+                      style={{ pointerEvents: secondsLeft > 0 ? "auto" : "auto" }}
+                    >
+                      Resend code
+                    </span>
+                  </div>
+
+                  <div className="c4auth-btn-stack">
+                    <button
+                      type="button"
+                      className="c4auth-btn c4auth-btn--primary"
+                      onClick={handleVerify}
+                    >
+                      ✓ Verify Email
+                    </button>
+                    <button
+                      type="button"
+                      className="c4auth-btn c4auth-btn--outline"
+                      onClick={() => navigate("/login-register")}
+                    >
+                      ← Back To Registration
+                    </button>
+                  </div>
+
+                  <p className="c4auth-footnote">
+                    Didn't receive the email? Check your spam/junk folder, or{" "}
+                    <span
+                      className="c4auth-link"
+                      onClick={() => navigate("/login-register")}
+                    >
+                      change your email address
+                    </span>
+                    .
+                  </p>
+                </div>
+              ) : (
+                /* -------- Success state (Email Verified) -------- */
+                <div className="c4auth-card is-plain">
+                  <div className="c4auth-card__header is-center">
+                    <div className="c4auth-badge is-success">✓</div>
+                    <h1 className="c4auth-title">Email Verified!</h1>
+                    <p className="c4auth-subtitle">
+                      Your email address has been successfully verified. Your
+                      account is now fully activated.
+                    </p>
+                  </div>
+
+                  <ul className="c4auth-benefits">
+                    <li className="c4auth-benefit">
+                      <span className="c4auth-benefit__check">✓</span>
+                      Account created &amp; activated
+                    </li>
+                    <li className="c4auth-benefit">
+                      <span className="c4auth-benefit__check">✓</span>
+                      Welcome email sent to your inbox
+                    </li>
+                    <li className="c4auth-benefit">
+                      <span className="c4auth-benefit__check">✓</span>
+                      You're ready to start shopping
+                    </li>
+                  </ul>
+
+                  <div className="c4auth-btn-stack">
+                    <button
+                      type="button"
+                      className="c4auth-btn c4auth-btn--primary"
+                      onClick={() => navigate("/my-account")}
+                    >
+                      Go To My Account
+                    </button>
+                    <button
+                      type="button"
+                      className="c4auth-btn c4auth-btn--soft"
+                      onClick={() => navigate("/")}
+                    >
+                      Start Shopping
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

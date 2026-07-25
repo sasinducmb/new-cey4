@@ -1,0 +1,694 @@
+/* =====================================================================
+   CEY4HUB — Auth UI Redesign
+   Scoped design system for Login / Register / Verify / Forgot / Reset.
+   All rules live under .c4auth to avoid leaking into the rest of the app.
+   ===================================================================== */
+
+.c4auth {
+  --c4-primary: #1b7a43;
+  --c4-primary-dark: #12592f;
+  --c4-primary-darker: #0c3d22;
+  --c4-accent: #7cc243;
+  --c4-ink: #1f2a24;
+  --c4-muted: #6f7d72;
+  --c4-line: #e2e8de;
+  --c4-field-bg: #f4f7f1;
+  --c4-field-border: #dbe3d6;
+  --c4-sage: #dbe4d2;
+  --c4-danger: #c0392b;
+  --c4-danger-bg: #fdecea;
+  --c4-info-bg: #f4f6ee;
+  --c4-radius: 16px;
+  --c4-radius-sm: 10px;
+  --c4-shadow: 0 24px 60px -20px rgba(20, 60, 40, 0.35);
+  --c4-shadow-sm: 0 6px 18px -8px rgba(20, 60, 40, 0.25);
+
+  color: var(--c4-ink);
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.c4auth *,
+.c4auth *::before,
+.c4auth *::after {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------ *
+ * Page shells
+ * ------------------------------------------------------------------ */
+
+/* Botanical split page (login / register) */
+.c4auth-botanical {
+  /* Account for the two-tier site header so the sign-in card fits one screen. */
+  min-height: calc(100vh - 150px);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Botanical image is applied inline via the component (public asset).
+     This sage fallback shows while it loads / if it is unavailable. */
+  background-color: #dbe4d2;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Soft-green centered page (verify / forgot / reset / verified) */
+.c4auth-soft {
+  min-height: calc(100vh - 150px);
+  padding: 28px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(1200px 500px at 0% 40%, #d7f2c9 0%, #eaf7e2 45%, #f7fbf4 100%);
+}
+
+.c4auth-shell {
+  width: 100%;
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.c4auth-shell.is-wide { max-width: 1160px; }
+
+/* ------------------------------------------------------------------ *
+ * Brand panel (left of botanical layout)
+ * ------------------------------------------------------------------ */
+.c4auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.c4auth-brand__logo {
+  width: min(320px, 70%);
+  height: auto;
+  filter: brightness(0.52) saturate(1.7) contrast(1.05);
+}
+
+.c4auth-brand__tagline {
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: #2b4133;
+}
+
+/* ------------------------------------------------------------------ *
+ * Illustration panel (verify / forgot / reset)
+ * ------------------------------------------------------------------ */
+.c4auth-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.c4auth-illustration img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  filter: drop-shadow(0 20px 30px rgba(30, 70, 45, 0.15));
+}
+
+/* ------------------------------------------------------------------ *
+ * Card
+ * ------------------------------------------------------------------ */
+.c4auth-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--c4-radius);
+  box-shadow: var(--c4-shadow);
+  padding: 24px 42px;
+}
+
+.c4auth-card.is-plain {
+  background: #ffffff;
+  box-shadow: var(--c4-shadow-sm);
+  border: 1px solid var(--c4-line);
+}
+
+.c4auth-card__header { margin-bottom: 12px; }
+.c4auth-card__header.is-center { text-align: center; }
+
+.c4auth-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin: 0 0 6px;
+  color: var(--c4-ink);
+}
+
+.c4auth-subtitle {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--c4-muted);
+  margin: 0;
+}
+
+.c4auth-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  background: #f0f2ee;
+  border: 1px solid var(--c4-line);
+  font-size: 22px;
+}
+
+.c4auth-badge.is-success {
+  background: linear-gradient(135deg, #62c022, #3d9a12);
+  border: none;
+  color: #fff;
+  box-shadow: 0 10px 24px -8px rgba(70, 170, 40, 0.7);
+}
+
+/* ------------------------------------------------------------------ *
+ * Tabs (login / register switch)
+ * ------------------------------------------------------------------ */
+.c4auth-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #eef2ea;
+  margin-bottom: 12px;
+}
+
+.c4auth-tab {
+  border: none;
+  background: transparent;
+  padding: 9px 26px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c4-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.c4auth-tab.is-active {
+  background: var(--c4-primary);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(27, 122, 67, 0.8);
+}
+
+/* ------------------------------------------------------------------ *
+ * Form fields
+ * ------------------------------------------------------------------ */
+.c4auth-field { margin-bottom: 13px; }
+
+.c4auth-field__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.c4auth-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #556b5c;
+  margin-bottom: 7px;
+}
+
+.c4auth-label .req { color: var(--c4-danger); margin-left: 2px; }
+.c4auth-label--optional { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--c4-muted); }
+
+.c4auth-input,
+.c4auth-select,
+.c4auth-textarea {
+  width: 100%;
+  border: 1px solid var(--c4-field-border);
+  background: var(--c4-field-bg);
+  border-radius: var(--c4-radius-sm);
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--c4-ink);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  font-family: inherit;
+}
+
+.c4auth-textarea { resize: vertical; min-height: 84px; }
+
+.c4auth-input::placeholder,
+.c4auth-textarea::placeholder { color: #a7b3a9; }
+
+.c4auth-input:focus,
+.c4auth-select:focus,
+.c4auth-textarea:focus {
+  outline: none;
+  border-color: var(--c4-primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(27, 122, 67, 0.14);
+}
+
+/* input with trailing action (show password / valid check) */
+.c4auth-input-wrap { position: relative; }
+.c4auth-input-wrap .c4auth-input { padding-right: 60px; }
+
+.c4auth-input-action {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--c4-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.c4auth-input-valid {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: #2e9e3f;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.c4auth-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.c4auth-hint {
+  font-size: 12px;
+  color: var(--c4-muted);
+  margin-top: 6px;
+}
+
+.c4auth-link {
+  color: var(--c4-primary);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.c4auth-link:hover { text-decoration: underline; color: var(--c4-primary-dark); }
+
+/* ------------------------------------------------------------------ *
+ * Checkboxes
+ * ------------------------------------------------------------------ */
+.c4auth-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: #3f4c43;
+  cursor: pointer;
+  margin-bottom: 7px;
+  line-height: 1.5;
+}
+
+.c4auth-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  accent-color: var(--c4-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Radio pills (register-as) */
+.c4auth-radios { display: flex; gap: 12px; }
+
+.c4auth-radio {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--c4-field-border);
+  border-radius: var(--c4-radius-sm);
+  background: var(--c4-field-bg);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.c4auth-radio input { accent-color: var(--c4-primary); cursor: pointer; }
+.c4auth-radio.is-active {
+  border-color: var(--c4-primary);
+  background: #eef7ef;
+  box-shadow: 0 0 0 2px rgba(27, 122, 67, 0.12);
+}
+
+/* ------------------------------------------------------------------ *
+ * Buttons
+ * ------------------------------------------------------------------ */
+.c4auth-btn {
+  width: 100%;
+  border: none;
+  border-radius: var(--c4-radius-sm);
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.05s ease, box-shadow 0.2s ease, background 0.2s ease;
+  font-family: inherit;
+}
+
+.c4auth-btn--primary {
+  background: linear-gradient(180deg, var(--c4-primary) 0%, var(--c4-primary-dark) 100%);
+  color: #fff;
+  box-shadow: 0 12px 24px -12px rgba(18, 89, 47, 0.9);
+}
+.c4auth-btn--primary:hover { box-shadow: 0 14px 28px -10px rgba(18, 89, 47, 0.95); }
+.c4auth-btn--primary:active { transform: translateY(1px); }
+
+.c4auth-btn--outline {
+  background: #fff;
+  color: #37433c;
+  border: 1px solid var(--c4-field-border);
+}
+.c4auth-btn--outline:hover { background: #f7faf6; border-color: #c7d3c3; }
+
+.c4auth-btn--soft {
+  background: #eef2ec;
+  color: #37433c;
+}
+.c4auth-btn--soft:hover { background: #e4ebe1; }
+
+.c4auth-btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+
+.c4auth-btn__brandicon { width: 16px; height: 16px; }
+
+/* ------------------------------------------------------------------ *
+ * Divider
+ * ------------------------------------------------------------------ */
+.c4auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  color: #9aa79d;
+  font-size: 12px;
+}
+.c4auth-divider::before,
+.c4auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--c4-line);
+}
+
+.c4auth-social { display: flex; flex-direction: column; gap: 9px; }
+/* Slightly more compact social buttons so the login card fits one screen. */
+.c4auth-social .c4auth-btn { padding: 10px 18px; }
+
+.c4auth-footnote {
+  text-align: center;
+  font-size: 13px;
+  color: var(--c4-muted);
+  margin-top: 11px;
+}
+.c4auth-footnote a, .c4auth-footnote .c4auth-link { margin-left: 4px; }
+
+/* ------------------------------------------------------------------ *
+ * Alerts
+ * ------------------------------------------------------------------ */
+.c4auth-alert {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  border-radius: var(--c4-radius-sm);
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+.c4auth-alert--error { background: var(--c4-danger-bg); color: #8f2d20; border: 1px solid #f4c9c3; }
+.c4auth-alert--info { background: var(--c4-info-bg); color: #5c6a3e; border: 1px solid #e2e8cf; }
+.c4auth-alert__icon { flex-shrink: 0; }
+
+/* ------------------------------------------------------------------ *
+ * Section labels & grouped fieldsets
+ * ------------------------------------------------------------------ */
+.c4auth-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #8a978c;
+  margin: 22px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--c4-line);
+}
+.c4auth-section-label:first-child { margin-top: 0; }
+
+.c4auth-fieldset {
+  border: 1px solid var(--c4-field-border);
+  background: #f8faf6;
+  border-radius: var(--c4-radius-sm);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.c4auth-fieldset__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--c4-primary-dark);
+  margin: 0 0 14px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Password strength meter
+ * ------------------------------------------------------------------ */
+.c4auth-strength { margin-top: 8px; }
+.c4auth-strength__bars { display: flex; gap: 6px; }
+.c4auth-strength__bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: #e3e8e0;
+  transition: background 0.25s ease;
+}
+.c4auth-strength__bar.is-on-1 { background: #e04b4b; }
+.c4auth-strength__bar.is-on-2 { background: #e8952f; }
+.c4auth-strength__bar.is-on-3 { background: #4caf50; }
+.c4auth-strength__bar.is-on-4 { background: #2e9e3f; }
+.c4auth-strength__label { font-size: 12px; margin-top: 6px; color: var(--c4-muted); }
+
+/* Requirements checklist */
+.c4auth-reqs {
+  list-style: none;
+  padding: 16px;
+  margin: 0 0 18px;
+  background: #f6f8f4;
+  border: 1px solid var(--c4-line);
+  border-radius: var(--c4-radius-sm);
+}
+.c4auth-reqs__title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #8a978c;
+  margin-bottom: 10px;
+}
+.c4auth-req {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--c4-muted);
+  padding: 3px 0;
+  transition: color 0.2s ease;
+}
+.c4auth-req__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #cdd6c9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: transparent;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.c4auth-req.is-met { color: #2e7d32; }
+.c4auth-req.is-met .c4auth-req__dot {
+  border-color: #2e9e3f;
+  background: #2e9e3f;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ *
+ * OTP inputs
+ * ------------------------------------------------------------------ */
+.c4auth-otp {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 6px 0 4px;
+}
+.c4auth-otp input {
+  width: 52px;
+  height: 60px;
+  border: 1px solid var(--c4-field-border);
+  background: #f4f7f1;
+  border-radius: var(--c4-radius-sm);
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--c4-ink);
+  transition: all 0.18s ease;
+}
+.c4auth-otp input:focus {
+  outline: none;
+  border-color: var(--c4-primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(27, 122, 67, 0.14);
+}
+
+.c4auth-otp-label {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #8a978c;
+  margin-bottom: 12px;
+}
+
+.c4auth-otp-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--c4-muted);
+  margin: 14px 2px 20px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Success benefits list (email verified)
+ * ------------------------------------------------------------------ */
+.c4auth-benefits {
+  list-style: none;
+  padding: 18px 20px;
+  margin: 0 0 20px;
+  background: #f4f6f2;
+  border: 1px solid var(--c4-line);
+  border-radius: var(--c4-radius-sm);
+}
+.c4auth-benefit {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+  color: #38463d;
+  padding: 7px 0;
+}
+.c4auth-benefit__check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e3f2e4;
+  color: #2e9e3f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.c4auth-strong { color: var(--c4-ink); font-weight: 600; }
+
+.c4auth-btn-stack { display: flex; flex-direction: column; gap: 10px; }
+
+/* preview panel used in some mockups (informational) */
+.c4auth-preview {
+  margin-top: 22px;
+  padding: 18px;
+  background: #f4f6f2;
+  border: 1px dashed var(--c4-line);
+  border-radius: var(--c4-radius-sm);
+  text-align: center;
+}
+.c4auth-preview__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #a3b0a5;
+  margin-bottom: 10px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Loading overlay
+ * ------------------------------------------------------------------ */
+.c4auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(244, 247, 241, 0.82);
+  backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.c4auth-spinner {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 4px solid rgba(27, 122, 67, 0.2);
+  border-top-color: var(--c4-primary);
+  animation: c4spin 0.8s linear infinite;
+}
+.c4auth-overlay__text {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--c4-primary-dark);
+  letter-spacing: 0.3px;
+}
+@keyframes c4spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------------------------ *
+ * Responsive
+ * ------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .c4auth-shell {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 520px;
+  }
+  .c4auth-brand { order: -1; padding: 0; }
+  .c4auth-brand__logo { width: 220px; }
+  .c4auth-illustration { display: none; }
+}
+
+@media (max-width: 560px) {
+  .c4auth-card { padding: 26px 20px; }
+  .c4auth-grid-2 { grid-template-columns: 1fr; }
+  .c4auth-title { font-size: 22px; }
+  .c4auth-otp input { width: 44px; height: 52px; font-size: 20px; }
+  .c4auth-radios { flex-direction: column; }
+}
