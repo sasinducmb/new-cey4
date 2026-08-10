@@ -15,6 +15,7 @@ import "./assets/css/newui.css";
 import "./assets/css/auth-redesign.css";
 import "./assets/css/navbar-redesign.css";
 import "./assets/css/home-redesign.css";
+import "./assets/css/coming-soon.css";
 import "./i18n";
 
 

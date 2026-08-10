@@ -115,6 +115,13 @@ const EmailVerification = lazy(() => import("./pages/other/EmailVerification"));
 
 const NotFound = lazy(() => import("./pages/other/NotFound"));
 const OrderConfirm = lazy(() => import("./pages/other/OrderConfirm"));
+const ComingSoon = lazy(() => import("./pages/other/ComingSoon"));
+
+// Temporary cover page while the store is under development. The rest of the
+// app stays routed as-is; the real homepage remains reachable at "/home".
+// Set REACT_APP_COMING_SOON=false to serve the store at "/" again.
+const COMING_SOON = process.env.REACT_APP_COMING_SOON !== "false";
+
 const App = () => {
   return (
     <Router>
@@ -132,6 +139,12 @@ const App = () => {
           <Routes>
             <Route
               path={process.env.PUBLIC_URL + "/"}
+              element={COMING_SOON ? <ComingSoon /> : <HomeHandmade />}
+            />
+            {/* Store homepage — kept reachable for development/testing while
+                the Coming Soon cover page occupies "/". */}
+            <Route
+              path={process.env.PUBLIC_URL + "/home"}
               element={<HomeHandmade />}
             />
 

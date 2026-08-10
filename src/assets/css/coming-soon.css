@@ -1,0 +1,339 @@
+/* =====================================================================
+   CEY4HUB — Coming Soon cover page.
+   Scoped under .c4soon. Standalone full-viewport page (no header/footer).
+   Palette follows home-redesign.css.
+   ===================================================================== */
+
+.c4soon {
+  --c4s-green: #325532;
+  --c4s-green-dark: #2e7d32;
+  --c4s-accent: #8bc34a;
+  --c4s-ink: #24312a;
+  --c4s-muted: #6b7a70;
+  --c4s-line: #e2e8de;
+  --c4s-tile: #eef4ea;
+  --c4s-radius: 16px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 64px 3vw;
+  overflow: hidden;
+  background: radial-gradient(
+      1200px 600px at 50% -10%,
+      var(--c4s-tile) 0%,
+      rgba(238, 244, 234, 0) 70%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #f7faf5 100%);
+  color: var(--c4s-ink);
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.c4soon *,
+.c4soon *::before,
+.c4soon *::after {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------ *
+ * Decorative background blobs
+ * ------------------------------------------------------------------ */
+.c4soon__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.c4soon__blob--one {
+  top: -140px;
+  left: -120px;
+  width: 420px;
+  height: 420px;
+  background: var(--c4s-accent);
+}
+.c4soon__blob--two {
+  right: -160px;
+  bottom: -180px;
+  width: 480px;
+  height: 480px;
+  background: var(--c4s-green);
+  opacity: 0.18;
+}
+
+/* ------------------------------------------------------------------ *
+ * Content column
+ * ------------------------------------------------------------------ */
+.c4soon__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.c4soon__logo {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto 28px;
+}
+
+.c4soon__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid var(--c4s-line);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(50, 85, 50, 0.06);
+  color: var(--c4s-green-dark);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.c4soon__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c4s-accent);
+  box-shadow: 0 0 0 0 rgba(139, 195, 74, 0.6);
+  animation: c4soon-pulse 2s infinite;
+}
+@keyframes c4soon-pulse {
+  70% {
+    box-shadow: 0 0 0 10px rgba(139, 195, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 195, 74, 0);
+  }
+}
+
+.c4soon__title {
+  margin: 22px 0 0;
+  font-size: clamp(30px, 5.2vw, 52px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.5px;
+  color: var(--c4s-green);
+}
+.c4soon__title-accent {
+  color: var(--c4s-green-dark);
+}
+
+.c4soon__lead {
+  max-width: 640px;
+  margin: 18px auto 0;
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.7;
+  color: var(--c4s-muted);
+}
+
+/* ------------------------------------------------------------------ *
+ * Highlights
+ * ------------------------------------------------------------------ */
+.c4soon__highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.c4soon__highlight {
+  padding: 20px 22px;
+  border: 1px solid var(--c4s-line);
+  border-radius: var(--c4s-radius);
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(50, 85, 50, 0.05);
+}
+.c4soon__highlight-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c4s-green-dark);
+}
+.c4soon__highlight-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--c4s-muted);
+}
+
+/* ------------------------------------------------------------------ *
+ * Contact
+ * ------------------------------------------------------------------ */
+.c4soon__contact {
+  margin: 44px 0 0;
+  padding: 28px 24px;
+  border-radius: var(--c4s-radius);
+  background: var(--c4s-tile);
+}
+.c4soon__contact-title {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c4s-green);
+}
+.c4soon__contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c4soon__contact-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--c4s-ink);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  word-break: break-word;
+}
+.c4soon__contact-list a:hover,
+.c4soon__contact-list a:focus-visible {
+  color: var(--c4s-green-dark);
+}
+.c4soon__contact-list svg {
+  flex: 0 0 auto;
+  color: var(--c4s-accent);
+}
+
+/* ------------------------------------------------------------------ *
+ * Social
+ * ------------------------------------------------------------------ */
+.c4soon__social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px 0 0;
+}
+.c4soon__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--c4s-line);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--c4s-green);
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease, border-color 0.2s ease;
+}
+.c4soon__social-link:hover,
+.c4soon__social-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: transparent;
+  color: #ffffff;
+}
+.c4soon__social-link--fb:hover,
+.c4soon__social-link--fb:focus-visible {
+  background: #1877f2;
+}
+.c4soon__social-link--ig:hover,
+.c4soon__social-link--ig:focus-visible {
+  background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+}
+.c4soon__social-link--tt:hover,
+.c4soon__social-link--tt:focus-visible {
+  background: #010101;
+}
+
+.c4soon__footnote {
+  margin: 34px 0 0;
+  font-size: 13px;
+  color: var(--c4s-muted);
+}
+
+/* ------------------------------------------------------------------ *
+ * Responsive — tablet
+ * ------------------------------------------------------------------ */
+@media (max-width: 991px) {
+  .c4soon {
+    padding: 56px 24px;
+  }
+  .c4soon__highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .c4soon__highlight:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Responsive — mobile
+ * ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  .c4soon {
+    padding: 44px 20px;
+  }
+  .c4soon__logo {
+    max-width: 240px;
+    margin-bottom: 22px;
+  }
+  .c4soon__highlights {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+  .c4soon__highlight:last-child {
+    grid-column: auto;
+  }
+  .c4soon__contact {
+    margin-top: 34px;
+    padding: 24px 18px;
+  }
+  .c4soon__contact-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .c4soon__blob--one,
+  .c4soon__blob--two {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 479px) {
+  .c4soon {
+    padding: 36px 16px;
+  }
+  .c4soon__logo {
+    max-width: 200px;
+  }
+  .c4soon__badge {
+    font-size: 11.5px;
+    padding: 6px 13px;
+  }
+  .c4soon__highlight {
+    padding: 18px;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Motion preferences
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .c4soon__dot {
+    animation: none;
+  }
+  .c4soon__social-link {
+    transition: none;
+  }
+  .c4soon__social-link:hover,
+  .c4soon__social-link:focus-visible {
+    transform: none;
+  }
+}

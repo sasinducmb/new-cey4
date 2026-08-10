@@ -8,6 +8,7 @@ import NewArrivals from "../../components/newdesign/NewArrivals";
 import MostPopular from "../../components/newdesign/MostPopular";
 import MoreToLove from "../../components/newdesign/MoreToLove";
 import IconBar from "../../components/newdesign/IconBar";
+import NewsletterBar from "../../components/newdesign/NewsletterBar";
 
 const HomeHandmade = () => {
   return (
@@ -31,6 +32,8 @@ const HomeHandmade = () => {
         <MoreToLove />
         {/* values icon bar (auto-scrolling) */}
         <IconBar />
+        {/* newsletter */}
+        <NewsletterBar />
 
       </LayoutOne>
     </Fragment>
