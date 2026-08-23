@@ -1,7 +1,17 @@
 import { Fragment } from "react";
 import SEO from "../../components/seo";
+import useCountdown from "../../hooks/use-countdown";
 
 const LOGO = process.env.PUBLIC_URL + "/assets/img/logo/navlogo.png";
+
+/* Launch date — 29 August, 00:00 local time. */
+const LAUNCH_DATE = "2026-08-29T00:00:00";
+
+const LAUNCH_LABEL = new Date(LAUNCH_DATE).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
 const CONTACT_LINKS = [
   {
@@ -74,6 +84,16 @@ const HIGHLIGHTS = [
 ];
 
 const ComingSoon = () => {
+  const [days, hours, minutes, seconds] = useCountdown(LAUNCH_DATE);
+  const isLaunched = days + hours + minutes + seconds <= 0;
+
+  const countdownUnits = [
+    { label: days === 1 ? "Day" : "Days", value: days },
+    { label: hours === 1 ? "Hour" : "Hours", value: hours },
+    { label: minutes === 1 ? "Minute" : "Minutes", value: minutes },
+    { label: seconds === 1 ? "Second" : "Seconds", value: seconds },
+  ];
+
   return (
     <Fragment>
       <SEO
@@ -103,6 +123,31 @@ const ComingSoon = () => {
             Very soon you&rsquo;ll be able to shop our full range of
             sustainable, eco-friendly products in one place.
           </p>
+
+          <section className="c4soon__countdown">
+            <h2 className="c4soon__countdown-title">
+              {isLaunched ? "We are live" : `Launching ${LAUNCH_LABEL}`}
+            </h2>
+
+            {isLaunched ? (
+              <p className="c4soon__countdown-done">
+                The wait is over &mdash; the new Cey4Hub store is open.
+              </p>
+            ) : (
+              <ul className="c4soon__countdown-list">
+                {countdownUnits.map((unit) => (
+                  <li className="c4soon__countdown-unit" key={unit.label}>
+                    <span className="c4soon__countdown-value">
+                      {String(unit.value).padStart(2, "0")}
+                    </span>
+                    <span className="c4soon__countdown-label">
+                      {unit.label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
           <ul className="c4soon__highlights">
             {HIGHLIGHTS.map((item) => (

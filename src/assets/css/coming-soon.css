@@ -135,6 +135,63 @@
 }
 
 /* ------------------------------------------------------------------ *
+ * Countdown
+ * ------------------------------------------------------------------ */
+.c4soon__countdown {
+  margin: 40px 0 0;
+}
+.c4soon__countdown-title {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c4s-green-dark);
+}
+.c4soon__countdown-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c4soon__countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 104px;
+  padding: 18px 14px;
+  border: 1px solid var(--c4s-line);
+  border-radius: var(--c4s-radius);
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(50, 85, 50, 0.05);
+}
+.c4soon__countdown-value {
+  font-size: clamp(30px, 4.4vw, 42px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--c4s-green);
+  font-variant-numeric: tabular-nums;
+}
+.c4soon__countdown-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--c4s-muted);
+}
+.c4soon__countdown-done {
+  margin: 0;
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.7;
+  color: var(--c4s-muted);
+}
+
+/* ------------------------------------------------------------------ *
  * Highlights
  * ------------------------------------------------------------------ */
 .c4soon__highlights {
@@ -264,6 +321,10 @@
   .c4soon {
     padding: 56px 24px;
   }
+  .c4soon__countdown-unit {
+    min-width: 92px;
+    padding: 16px 12px;
+  }
   .c4soon__highlights {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -282,6 +343,16 @@
   .c4soon__logo {
     max-width: 240px;
     margin-bottom: 22px;
+  }
+  .c4soon__countdown {
+    margin-top: 32px;
+  }
+  .c4soon__countdown-list {
+    gap: 10px;
+  }
+  .c4soon__countdown-unit {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 0;
   }
   .c4soon__highlights {
     grid-template-columns: 1fr;
