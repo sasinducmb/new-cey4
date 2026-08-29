@@ -34,6 +34,13 @@ export const userApi = createApi({
         body: verificationData,
       }),
     }),
+    resendVerification: builder.mutation({
+      query: (email) => ({
+        url: "/user/resend-verification",
+        method: "POST",
+        body: email,
+      }),
+    }),
     getUserProfile: builder.query({
       query: () => {
       
@@ -84,6 +91,7 @@ export const {
   useRegisterUserMutation,
   useLoginMutation,
   useVerifyEmailMutation,
+  useResendVerificationMutation,
   useGetUserProfileQuery,
   useGetVariationQuery,
   useUpdateUserProfileMutation,

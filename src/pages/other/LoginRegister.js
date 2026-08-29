@@ -127,6 +127,30 @@ const LoginRegister = () => {
     setShowTerms(false);
   };
 
+  // Wipes every field the register form touches. `email` and `password` are
+  // shared with the login form, so this leaves that tab blank too.
+  const resetRegisterForm = () => {
+    setName("");
+    setPassword("");
+    setConfirmPassword("");
+    setEmail("");
+    setCity("");
+    setState("");
+    setCountry("");
+    setPhoneNumber("");
+    setFirstName("");
+    setLastName("");
+    setFullAddress("");
+    setSellingPlatform("");
+    setOtherPlatform("");
+    setUserType("regular");
+    setAcceptedTerms(false);
+    setAgreeTerms(false);
+    setEmailOptIn(false);
+    setSmsOptIn(false);
+    setLoginError("");
+  };
+
   const handleRegister = async (e) => {
     e.preventDefault();
 
@@ -177,7 +201,25 @@ const LoginRegister = () => {
 
       if (response.message) {
         setLoading(false);
-        navigate("/email-verification");
+
+        // Mail delivery is down and the backend activated the account instead,
+        // so there is no code to enter — drop them on the login tab.
+        if (response.autoVerified) {
+          sessionStorage.removeItem("pendingVerificationEmail");
+          cogoToast.success(response.message, { position: "top-right" });
+          resetRegisterForm();
+          setActiveTab("login");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        // The verification page needs the address to be able to resend the code.
+        sessionStorage.setItem("pendingVerificationEmail", email);
+        if (response.emailSent === false) {
+          cogoToast.warn(response.message, { position: "top-right" });
+        }
+        resetRegisterForm();
+        navigate("/email-verification", { state: { email } });
       }
     } catch (error) {
       setLoading(false);

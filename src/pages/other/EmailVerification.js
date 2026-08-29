@@ -1,10 +1,13 @@
 import React, { Fragment, useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import cogoToast from "cogo-toast";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import AuthOverlay from "../../components/auth/AuthOverlay";
-import { useVerifyEmailMutation } from "../../store/slices/user-slice";
+import {
+  useResendVerificationMutation,
+  useVerifyEmailMutation,
+} from "../../store/slices/user-slice";
 
 const ILLUSTRATION = process.env.PUBLIC_URL + "/assets/img/auth/verify-email.png";
 const VERIFIED_ART = process.env.PUBLIC_URL + "/assets/img/auth/email-verified.png";
@@ -17,12 +20,19 @@ const formatTime = (s) => {
 
 const EmailVerification = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [digits, setDigits] = useState(new Array(6).fill(""));
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
   const [verified, setVerified] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(600); // presentational expiry timer
   const [verifyEmail] = useVerifyEmailMutation();
+  const [resendVerification] = useResendVerificationMutation();
   const inputsRef = useRef([]);
+
+  // Set on registration; sessionStorage keeps it across a page refresh.
+  const email =
+    location.state?.email || sessionStorage.getItem("pendingVerificationEmail");
 
   useEffect(() => {
     if (verified || secondsLeft <= 0) return undefined;
@@ -58,12 +68,36 @@ const EmailVerification = () => {
     inputsRef.current[Math.min(text.length, 5)]?.focus();
   };
 
-  const handleResend = () => {
-    // No resend endpoint on the backend yet — presentational only.
-    cogoToast.info("A new code request has been noted. Check your inbox.", {
-      position: "top-right",
-    });
-    setSecondsLeft(600);
+  const handleResend = async () => {
+    if (resending) return;
+
+    if (!email) {
+      cogoToast.error(
+        "We could not tell which account to resend to. Please register or log in again.",
+        { position: "top-right" }
+      );
+      return;
+    }
+
+    setResending(true);
+    try {
+      const response = await resendVerification({ email }).unwrap();
+      cogoToast.success(
+        response.message || "A new code is on its way. Check your inbox.",
+        { position: "top-right" }
+      );
+      setDigits(new Array(6).fill(""));
+      inputsRef.current[0]?.focus();
+      setSecondsLeft(600);
+    } catch (error) {
+      cogoToast.error(
+        error?.data?.message || "Could not resend the code. Please try again.",
+        { position: "top-right" }
+      );
+      console.error("Resend verification error:", error);
+    } finally {
+      setResending(false);
+    }
   };
 
   const handleVerify = async () => {
@@ -148,9 +182,12 @@ const EmailVerification = () => {
                     <span
                       className="c4auth-link"
                       onClick={handleResend}
-                      style={{ pointerEvents: secondsLeft > 0 ? "auto" : "auto" }}
+                      style={{
+                        pointerEvents: resending ? "none" : "auto",
+                        opacity: resending ? 0.6 : 1,
+                      }}
                     >
-                      Resend code
+                      {resending ? "Sending..." : "Resend code"}
                     </span>
                   </div>
 
