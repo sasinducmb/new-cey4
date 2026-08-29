@@ -74,20 +74,53 @@ const HeaderOne = ({ layout }) => {
   return (
     <header className="c4nav header-area clearfix">
       {/* ---------------- Mobile bar ---------------- */}
+      {/* Mirrors the mobile reference: menu, logo, then delivery / language
+          / wishlist / account. Cart lives in the bottom bar, so it is not
+          duplicated up here. */}
       <div className="c4nav-mobilebar">
-        <div className={containerClass} style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
-          <Link className="c4nav-logo" to={process.env.PUBLIC_URL + "/"}>
-            <img src={NAV_LOGO} alt="CEY4HUB" />
-          </Link>
-          <div className="c4nav-mobilebar__spacer" />
-          <Link className="c4nav-icon" to={process.env.PUBLIC_URL + "/cart"} aria-label="Cart">
-            <i className="pe-7s-cart" />
-            {cartCount > 0 && <span className="c4nav-badge">{cartCount}</span>}
-          </Link>
-          <button className="c4nav-hamburger" onClick={triggerMobileMenu} aria-label="Open menu">
-            <i className="pe-7s-menu" />
-          </button>
+        <button className="c4nav-hamburger" onClick={triggerMobileMenu} aria-label="Open menu">
+          <i className="pe-7s-menu" />
+        </button>
+
+        <Link className="c4nav-logo" to={process.env.PUBLIC_URL + "/"}>
+          <img src={NAV_LOGO} alt="CEY4HUB" />
+        </Link>
+
+        <div className="c4nav-mobilebar__spacer" />
+
+        <div className="c4nav-mobilebar__deliver">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+          </svg>
+          <span>
+            <small>Deliver to</small>
+            <strong>London</strong>
+          </span>
         </div>
+
+        <span className="c4nav-mobilebar__lang">EN/&pound;</span>
+
+        <Link
+          className="c4nav-mobilebar__icon"
+          to={process.env.PUBLIC_URL + "/wishlist"}
+          aria-label={`Wishlist, ${wishlistCount} item${wishlistCount === 1 ? "" : "s"}`}
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l8.8 8.8 8.8-8.8a5 5 0 0 0 0-7.1z" />
+          </svg>
+          {wishlistCount > 0 && <span className="c4nav-badge">{wishlistCount}</span>}
+        </Link>
+
+        <Link
+          className="c4nav-mobilebar__icon"
+          to={process.env.PUBLIC_URL + (isLoggedIn ? "/profile" : "/login-register")}
+          aria-label={isLoggedIn ? "My account" : "Sign in or register"}
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.8" />
+            <path d="M4.6 20.2a7.6 7.6 0 0 1 14.8 0" />
+          </svg>
+        </Link>
       </div>
 
       {/* ---------------- Desktop ---------------- */}
@@ -146,7 +179,7 @@ const HeaderOne = ({ layout }) => {
 
                 {/* Account */}
                 {isLoggedIn ? (
-                  <Link className="c4nav-account" to={process.env.PUBLIC_URL + "/my-account"}>
+                  <Link className="c4nav-account" to={process.env.PUBLIC_URL + "/profile"}>
                     <i className="pe-7s-user c4nav-account__icon" />
                     <span>
                       <span className="c4nav-account__label" style={{ display: "block" }}>
@@ -236,7 +269,7 @@ const HeaderOne = ({ layout }) => {
                     <li><Link to={process.env.PUBLIC_URL + "/checkout"}>Checkout</Link></li>
                     <li><Link to={process.env.PUBLIC_URL + "/wishlist"}>Wishlist</Link></li>
                     <li><Link to={process.env.PUBLIC_URL + "/compare"}>Compare</Link></li>
-                    <li><Link to={process.env.PUBLIC_URL + "/my-account"}>My Account</Link></li>
+                    <li><Link to={process.env.PUBLIC_URL + "/profile"}>My Account</Link></li>
                     <li><Link to={process.env.PUBLIC_URL + "/order-status"}>Order Status</Link></li>
                   </ul>
                 </li>
@@ -256,6 +289,7 @@ const HeaderOne = ({ layout }) => {
                     Contact
                   </NavLink>
                 </li>
+                {/* Collaboration entry hidden for now.
                 <li>
                   <NavLink
                     to={process.env.PUBLIC_URL + "/collabaration"}
@@ -264,6 +298,7 @@ const HeaderOne = ({ layout }) => {
                     Collaboration
                   </NavLink>
                 </li>
+                */}
               </ul>
 
               {/* Utility: track order + phone */}
@@ -282,8 +317,8 @@ const HeaderOne = ({ layout }) => {
         </div>
       </div>
 
-      {/* Mobile offcanvas menu (unchanged) */}
-      <MobileMenu />
+      {/* Mobile navigation drawer */}
+      <MobileMenu user={data?.user} />
     </header>
   );
 };

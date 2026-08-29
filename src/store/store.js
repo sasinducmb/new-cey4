@@ -9,6 +9,7 @@ import currencyReducer from "./slices/currency-slice";
 import cartReducer from "./slices/cart-slice";
 import compareReducer from "./slices/compare-slice";
 import wishlistReducer from "./slices/wishlist-slice";
+import uiReducer from "./slices/ui-slice";
 import { orderApi } from "./slices/orderSlice"; // Import orderApi
 import { userApi } from "./slices/user-slice"; // Import userApi
 
@@ -17,7 +18,8 @@ const persistConfig = {
   key: "flone",
   version: 1.1,
   storage,
-  blacklist: ["product", orderApi.reducerPath, userApi.reducerPath], // Exclude these reducers from persistence
+  // "ui" holds transient view state (open drawers) — never persist it.
+  blacklist: ["product", "ui", orderApi.reducerPath, userApi.reducerPath], // Exclude these reducers from persistence
 };
 
 // Combine reducers
@@ -27,6 +29,7 @@ const rootReducer = combineReducers({
   cart: cartReducer,
   compare: compareReducer,
   wishlist: wishlistReducer,
+  ui: uiReducer,
   [orderApi.reducerPath]: orderApi.reducer, // Include orderApi reducer
   [userApi.reducerPath]: userApi.reducer, // Include userApi reducer
 });

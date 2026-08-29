@@ -1,0 +1,577 @@
+/* =====================================================================
+   CEY4HUB — About us page.
+   Scoped under .c4abt, sharing the palette used across the redesign.
+   ===================================================================== */
+
+.c4abt {
+  --c4h-green: #325532;
+  --c4h-accent: #8bc34a;
+  --c4h-green-dark: #2e7d32;
+  --c4h-green-bright: #4caf50;
+  --c4h-tile: #e7efe1;
+  --c4h-tile-2: #eef4ea;
+  --c4h-ink: #24312a;
+  --c4h-muted: #6b7a70;
+  --c4h-line: #e2e8de;
+  --c4h-sand: #f2e3cd;
+  --c4h-sand-2: #e6d0b2;
+  --c4h-orange: #f2762e;
+  --c4h-radius: 14px;
+
+  display: block;
+  padding: 0 0 72px;
+  background: #ffffff;
+  color: var(--c4h-ink);
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.c4abt *,
+.c4abt *::before,
+.c4abt *::after {
+  box-sizing: border-box;
+}
+.c4abt .c4wide {
+  max-width: 1240px;
+}
+.c4abt :focus-visible {
+  outline: 2px solid var(--c4h-green-dark);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Breadcrumb --------------------------------------------------------- */
+.c4abt__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  font-size: 13px;
+  color: var(--c4h-muted);
+}
+.c4abt__crumbs a {
+  color: var(--c4h-muted);
+  text-decoration: none;
+}
+.c4abt__crumbs a:hover {
+  color: var(--c4h-green-dark);
+}
+.c4abt__crumbs [aria-current="page"] {
+  color: var(--c4h-ink);
+  font-weight: 600;
+}
+
+/* Section headings --------------------------------------------------- */
+.c4abt__head {
+  margin-bottom: 34px;
+}
+.c4abt__head--center {
+  text-align: center;
+}
+.c4abt__pill {
+  display: inline-block;
+  padding: 6px 18px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: var(--c4h-tile);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c4h-green);
+}
+.c4abt__heading {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--c4h-ink);
+}
+.c4abt__heading-accent {
+  color: var(--c4h-green-bright);
+}
+
+/* Hero --------------------------------------------------------------- */
+.c4abt__hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  margin-bottom: 72px;
+  padding: 54px 24px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--c4h-sand) 0%, var(--c4h-sand-2) 100%);
+}
+/* Product clusters flank the headline in place of the original wide
+   photograph; they are decoration, so they drop out on small screens. */
+.c4abt__hero-art {
+  position: absolute;
+  bottom: -6%;
+  width: 30%;
+  max-width: 420px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.c4abt__hero-art--left {
+  left: -2%;
+}
+.c4abt__hero-art--right {
+  right: -2%;
+  transform: scaleX(-1);
+}
+.c4abt__hero-body {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  text-align: center;
+}
+.c4abt__hero-title {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--c4h-green-dark);
+}
+.c4abt__hero-title span {
+  display: block;
+}
+.c4abt__hero-text {
+  margin: 0 auto 24px;
+  max-width: 470px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #4b5b4f;
+}
+.c4abt__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 30px;
+  border-radius: 8px;
+  background: var(--c4h-orange);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.c4abt__cta:hover {
+  background: #dd6321;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Who we are --------------------------------------------------------- */
+.c4abt__who {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  gap: 54px;
+  align-items: center;
+  margin-bottom: 88px;
+}
+.c4abt__who-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+.c4abt__who-body .c4abt__head {
+  margin-bottom: 20px;
+}
+.c4abt__who-body p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--c4h-muted);
+}
+.c4abt__who-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Pillars ------------------------------------------------------------ */
+.c4abt__pillars {
+  position: relative;
+  padding: 20px 0 70px;
+  margin-bottom: 70px;
+  overflow: hidden;
+}
+.c4abt__leaf {
+  position: absolute;
+  left: -40px;
+  bottom: 40px;
+  width: 260px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+/* The stacked green squares that bleed off either corner. */
+.c4abt__blocks {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  pointer-events: none;
+}
+.c4abt__blocks::before,
+.c4abt__blocks::after {
+  content: "";
+  position: absolute;
+  width: 62px;
+  height: 76px;
+  border-radius: 4px;
+}
+.c4abt__blocks::before {
+  top: 0;
+  left: 0;
+  background: #d9ecc4;
+}
+.c4abt__blocks::after {
+  top: 26px;
+  left: 40px;
+  background: var(--c4h-green-bright);
+  opacity: 0.55;
+}
+.c4abt__blocks--tr {
+  top: 0;
+  right: 0;
+}
+.c4abt__blocks--bl {
+  bottom: 90px;
+  left: 0;
+}
+
+.c4abt__pillars-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-areas:
+    "vision  media  impact"
+    "vision  media  future";
+  gap: 26px 42px;
+  align-items: start;
+}
+.c4abt__pillar {
+  position: relative;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: var(--c4h-tile-2);
+}
+.c4abt__pillar--vision {
+  grid-area: vision;
+  align-self: start;
+}
+.c4abt__pillar--impact {
+  grid-area: impact;
+}
+.c4abt__pillar--future {
+  grid-area: future;
+}
+.c4abt__pillar-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c4h-green-bright);
+}
+.c4abt__pillar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--c4h-green-bright);
+}
+.c4abt__pillar-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.c4abt__pillar-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  text-align: justify;
+  color: #56655b;
+}
+/* Connectors from each card back to the centre column: a line spanning the
+   gutter with a node where it meets the card. Decorative, and removed once
+   the three-column layout stacks.  */
+.c4abt__pillar::before,
+.c4abt__pillar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+}
+.c4abt__pillar::after {
+  width: 42px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--c4h-green-bright);
+}
+.c4abt__pillar::before {
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border: 2px solid var(--c4h-green-bright);
+  border-radius: 50%;
+  background: #ffffff;
+  z-index: 1;
+}
+.c4abt__pillar--vision::after {
+  right: -42px;
+}
+.c4abt__pillar--vision::before {
+  right: -46px;
+}
+.c4abt__pillar--impact::after,
+.c4abt__pillar--future::after {
+  left: -42px;
+}
+.c4abt__pillar--impact::before,
+.c4abt__pillar--future::before {
+  left: -46px;
+}
+
+.c4abt__pillars-media {
+  grid-area: media;
+  align-self: center;
+  padding: 0 10px;
+}
+.c4abt__pillars-media img {
+  width: 100%;
+  height: auto;
+}
+
+/* Reviews ------------------------------------------------------------ */
+.c4abt__reviews {
+  padding: 10px 0 70px;
+}
+.c4abt__rail {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 4px 24px 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.c4abt__review {
+  position: relative;
+  flex: 0 0 300px;
+  /* Bottom padding leaves room for the quote glyph so a long review never
+     runs underneath it. */
+  padding: 18px 20px 48px;
+  border: 1px solid var(--c4h-line);
+  border-radius: 12px;
+  background: #ffffff;
+  scroll-snap-align: start;
+}
+.c4abt__review-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.c4abt__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: var(--c4h-tile);
+  overflow: hidden;
+}
+.c4abt__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.c4abt__avatar-fallback {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--c4h-green);
+}
+.c4abt__review-name {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c4h-ink);
+}
+.c4abt__review-meta {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--c4h-muted);
+}
+.c4abt__stars {
+  display: inline-flex;
+  gap: 2px;
+  margin-top: 5px;
+}
+.c4abt__stars svg {
+  width: 14px;
+  height: 14px;
+  fill: #d9e2d6;
+}
+.c4abt__stars svg.is-on {
+  fill: var(--c4h-green-bright);
+}
+.c4abt__review-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  text-align: justify;
+  color: var(--c4h-muted);
+}
+.c4abt__quote {
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 700;
+  color: #b9dd99;
+  opacity: 0.75;
+}
+
+/* Why choose us ------------------------------------------------------ */
+.c4abt__why {
+  padding-top: 10px;
+}
+.c4abt__reasons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c4abt__reason {
+  padding: 30px 24px 28px;
+  border: 1px solid var(--c4h-line);
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: center;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.c4abt__reason:hover {
+  border-color: var(--c4h-green-bright);
+  transform: translateY(-2px);
+}
+.c4abt__reason-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 18px;
+}
+.c4abt__reason-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.c4abt__reason-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c4h-ink);
+}
+.c4abt__reason-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--c4h-muted);
+}
+
+/* Responsive --------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .c4abt__reasons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .c4abt__hero-art {
+    width: 34%;
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 991px) {
+  .c4abt__who {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    margin-bottom: 64px;
+  }
+  .c4abt__who-media img {
+    max-height: 320px;
+  }
+
+  /* Cards stack under the product image and the connectors come out. */
+  .c4abt__pillars-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "media"
+      "vision"
+      "impact"
+      "future";
+    gap: 18px;
+  }
+  .c4abt__pillar::before,
+  .c4abt__pillar::after {
+    display: none;
+  }
+  .c4abt__pillars-media {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .c4abt__leaf {
+    width: 180px;
+    opacity: 0.5;
+  }
+  .c4abt__blocks {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .c4abt {
+    padding-bottom: 52px;
+  }
+  .c4abt__hero {
+    min-height: 0;
+    margin-bottom: 52px;
+    padding: 40px 20px;
+  }
+  /* The clusters would crowd the headline at this width. */
+  .c4abt__hero-art {
+    display: none;
+  }
+  .c4abt__reasons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .c4abt__pillar-text,
+  .c4abt__review-text {
+    text-align: left;
+  }
+  .c4abt__rail {
+    padding-inline: 16px;
+  }
+  .c4abt__review {
+    flex-basis: 84%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c4abt__cta,
+  .c4abt__reason {
+    transition: none;
+  }
+}

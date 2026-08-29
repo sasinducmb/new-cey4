@@ -1,74 +1,171 @@
-import React, { Fragment } from "react"; 
+import React, { Fragment, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { useParams, useLocation } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
-import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import RelatedProductSlider from "../../wrappers/product/RelatedProductSlider";
-import ProductDescriptionTab from "../../wrappers/product/ProductDescriptionTab";
-import ProductImageDescription from "../../wrappers/product/ProductImageDescription";
-import { useGetVariationByProductQuery, useGetVariationQuery } from "../../store/slices/user-slice";
+import NewsletterBar from "../../components/newdesign/NewsletterBar";
+import ProductGallery from "../../components/product-redesign/ProductGallery";
+import ProductPurchasePanel from "../../components/product-redesign/ProductPurchasePanel";
+import ProductTabs from "../../components/product-redesign/ProductTabs";
+import YouMayAlsoLike from "../../components/product-redesign/YouMayAlsoLike";
+import { getDiscountPrice } from "../../helpers/product";
+import {
+  useGetVariationByProductQuery,
+  useGetVariationQuery,
+  useGetUserProfileQuery,
+} from "../../store/slices/user-slice";
+
 const Product = () => {
-  let { pathname } = useLocation();
-  let { id } = useParams();
+  const { id } = useParams();
 
-  const { products } = useSelector((state) => state.product);
-  const product = products.find(product => product._id === id);
-  const { data, isLoading } = useGetVariationQuery();
+  const { products, status } = useSelector((state) => state.product);
+  const currency = useSelector((state) => state.currency);
+  const { cartItems } = useSelector((state) => state.cart);
+  const { wishlistItems } = useSelector((state) => state.wishlist);
+
+  const product = products.find((item) => item._id === id);
+
+  // Unchanged queries: all variations, this product's colour variations,
+  // and the profile used to decide reseller pricing.
+  const { data: variations } = useGetVariationQuery();
   const { data: variationData } = useGetVariationByProductQuery(id);
-  console.log(variationData);
+  const { data: profile } = useGetUserProfileQuery();
 
-  // console.log(data);
-  const filteredData = Array.isArray(data)
-  ? data
-      .filter(item => item.productId?._id === id)
-      .sort((a, b) => a.itemQty - b.itemQty) // Sorting in ascending order
-  : [];
-// console.log(filteredData);
-  // console.log(filteredData);
+  const [isReseller, setIsReseller] = useState(false);
+  const [variationImage, setVariationImage] = useState(null);
+  const [colorImage, setColorImage] = useState(null);
+  const [activeTab, setActiveTab] = useState("description");
+  const tabsRef = useRef(null);
+
+  useEffect(() => {
+    setIsReseller(profile?.user?.role === "reseller");
+  }, [profile]);
+
+  // Reset the gallery when navigating between products.
+  useEffect(() => {
+    setVariationImage(null);
+    setColorImage(null);
+    setActiveTab("description");
+  }, [id]);
+
+  // Same filter and ordering the page used before.
+  const productVariation = Array.isArray(variations)
+    ? variations
+        .filter((item) => item.productId?._id === id)
+        .sort((a, b) => a.itemQty - b.itemQty)
+    : [];
+
   if (!product) {
-    return <div>Product not found</div>;
+    return (
+      <LayoutOne headerTop="visible">
+        <main className="c4pdp">
+          <div className="c4wide">
+            <div className="c4pdp__missing">
+              <h1>
+                {status === "loading" ? "Loading product…" : "Product not found"}
+              </h1>
+              {status !== "loading" ? (
+                <Link
+                  className="c4pdp__btn c4pdp__btn--primary"
+                  to={process.env.PUBLIC_URL + "/shop-grid-standard"}
+                >
+                  Back to shop
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        </main>
+      </LayoutOne>
+    );
   }
-  
-// console.log(filteredData);
+
+  const wishlistItem = wishlistItems.find((item) => item._id === product._id);
+
+  // Pricing rules carried over unchanged.
+  const discountedPrice = getDiscountPrice(
+    product.price.basePrice,
+    product.discount
+  );
+  const isResellerPrice =
+    isReseller && product.resellerPrice
+      ? product.price.basePrice - product.resellerPrice
+      : product.price.basePrice;
+  const finalProductPrice = +(isResellerPrice * currency.currencyRate).toFixed(2);
+  const finalDiscountedPrice = +(
+    (isReseller ? isResellerPrice : discountedPrice) * currency.currencyRate
+  ).toFixed(2);
+
+  // No reviews endpoint yet; read a count only if the API ever sends one.
+  const reviewCount =
+    Number(product.reviewCount ?? product.reviews?.length ?? 0) || 0;
+
+  const goToReviews = () => {
+    setActiveTab("reviews");
+    if (tabsRef.current) {
+      tabsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <Fragment>
       <SEO
-        titleTemplate="Product Page"
-        description="Product Page of flone react minimalist eCommerce template."
+        titleTemplate={product.name}
+        description={
+          String(product.shortDescription || "")
+            .replace(/<[^>]*>/g, "")
+            .slice(0, 160) || "Sustainable, handmade eco-friendly products."
+        }
       />
 
       <LayoutOne headerTop="visible">
-        {/* breadcrumb */}
-        <Breadcrumb 
-         pages={[
-          {label: "Home", path: "/" },
-          {label: "Shop Product", path: pathname }
-        ]} 
-        />
+        <main className="c4pdp">
+          <div className="c4wide">
+            <nav className="c4pdp__crumbs" aria-label="Breadcrumb">
+              <Link to={process.env.PUBLIC_URL + "/"}>Home</Link>
+              <span aria-hidden="true">/</span>
+              <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>Shop</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{product.name}</span>
+            </nav>
 
-        {/* product description with image */}
-        <ProductImageDescription
-          spaceTopClass="pt-100"
-          spaceBottomClass="pb-100"
-          product={product}
-          productVariation={filteredData}
-          // colors
-          colorVariation={variationData ? variationData.colors : []}
+            <div className="c4pdp__top">
+              <ProductGallery
+                product={product}
+                variationImage={variationImage}
+                colorImage={colorImage}
+              />
 
-        />
+              <ProductPurchasePanel
+                product={product}
+                currency={currency}
+                discountedPrice={discountedPrice}
+                finalProductPrice={finalProductPrice}
+                finalDiscountedPrice={finalDiscountedPrice}
+                cartItems={cartItems}
+                wishlistItem={wishlistItem}
+                productVariation={productVariation}
+                colorVariation={variationData ? variationData.colors : []}
+                onVariationClick={setVariationImage}
+                onColorClick={setColorImage}
+                reviewCount={reviewCount}
+                onSeeReviews={goToReviews}
+              />
+            </div>
 
-        {/* product description tab */}
-        {/* <ProductDescriptionTab
-          spaceBottomClass="pb-90"
-          productFullDesc={product.description}
-        /> */}
+            <div ref={tabsRef}>
+              <ProductTabs
+                product={product}
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+                reviewCount={reviewCount}
+              />
+            </div>
 
-        {/* related product slider */}
-        {/* <RelatedProductSlider
-          spaceBottomClass="pb-95"
-          category={product.category}
-        /> */}
+            <YouMayAlsoLike product={product} />
+          </div>
+        </main>
+
+        <NewsletterBar />
       </LayoutOne>
     </Fragment>
   );

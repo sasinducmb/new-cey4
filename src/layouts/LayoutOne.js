@@ -5,13 +5,16 @@ import ScrollToTop from "../components/scroll-to-top"
 import Footer from "../wrappers/footer/Footer";
 import NewsletterSection from "../components/newdesign/NewsletterSection";
 import WhatsAppWidget from "../components/header/WhatsAppWidget";
+import CartDrawer from "../components/cart-drawer/CartDrawer";
+import MobileBottomNav from "../components/mobile-nav/MobileBottomNav";
 
 const LayoutOne = ({
   children,
   headerContainerClass,
   headerTop,
   headerPaddingClass,
-  headerPositionClass
+  headerPositionClass,
+  hideFooter
 }) => {
   return (
     <Fragment>
@@ -28,8 +31,13 @@ const LayoutOne = ({
         spaceBottomClass="pb-70"
       /> */}
       <WhatsAppWidget/>
+      {/* right-hand cart panel; opens itself on add-to-cart */}
+      <CartDrawer/>
+      {/* app-style bottom bar; phone/tablet only */}
+      <MobileBottomNav/>
       {/* <NewsletterSection/> */}
-      <Footer/>
+      {/* Auth screens drop the footer so the card fits one screen. */}
+      {hideFooter ? null : <Footer/>}
       {/* <ScrollToTop/> */}
     </Fragment>
   );
@@ -40,7 +48,8 @@ LayoutOne.propTypes = {
   headerContainerClass: PropTypes.string,
   headerPaddingClass: PropTypes.string,
   headerPositionClass: PropTypes.string,
-  headerTop: PropTypes.string
+  headerTop: PropTypes.string,
+  hideFooter: PropTypes.bool
 };
 
 export default LayoutOne;

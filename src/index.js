@@ -16,6 +16,18 @@ import "./assets/css/auth-redesign.css";
 import "./assets/css/navbar-redesign.css";
 import "./assets/css/home-redesign.css";
 import "./assets/css/coming-soon.css";
+import "./assets/css/shop-redesign.css";
+import "./assets/css/product-redesign.css";
+import "./assets/css/cart-redesign.css";
+import "./assets/css/checkout-redesign.css";
+import "./assets/css/order-redesign.css";
+import "./assets/css/track-redesign.css";
+import "./assets/css/return-redesign.css";
+import "./assets/css/profile-redesign.css";
+import "./assets/css/about-redesign.css";
+import "./assets/css/contact-redesign.css";
+import "./assets/css/cart-drawer.css";
+import "./assets/css/mobile.css";
 import "./i18n";
 
 

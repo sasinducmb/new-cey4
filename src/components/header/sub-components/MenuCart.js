@@ -2,6 +2,7 @@ import { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { getDiscountPrice } from "../../../helpers/product";
+import { resolveImage } from "../../cart-redesign/pricing";
 import { deleteFromCart } from "../../../store/slices/cart-slice";
 import { useGetUserProfileQuery } from "../../../store/slices/user-slice";
 
@@ -43,14 +44,13 @@ const MenuCart = ({ userProfile }) => {
               return (
                 <li className="single-shopping-cart" key={item.cartItemId}>
                   <div className="shopping-cart-img">
-                    <Link to={process.env.PUBLIC_URL + "/product/" + item.id}>
+                    <Link to={process.env.PUBLIC_URL + "/product/" + item._id}>
                       {item.mainImage ? (
                         <img
                           className="img-fluid"
-                          src={`${
-                            process.env.REACT_APP_BACKEND_URL
-                          }/${item.mainImage.replace(/\\/g, "/")}`}
-                          alt=""
+                          src={resolveImage(item.mainImage)}
+                          alt={item.name || ""}
+                          loading="lazy"
                         />
                       ) : (
                         <span>No image available</span>
@@ -59,7 +59,7 @@ const MenuCart = ({ userProfile }) => {
                   </div>
                   <div className="shopping-cart-title">
                     <h4>
-                      <Link to={process.env.PUBLIC_URL + "/product/" + item.id}>
+                      <Link to={process.env.PUBLIC_URL + "/product/" + item._id}>
                         {item.name}
                         {item.selectedVariation?.name && (
                           <span> ({item.selectedVariation.name})</span>

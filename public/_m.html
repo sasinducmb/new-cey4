@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Mobile preview</title>
+<style>
+ body{margin:0;background:#1b1b1b;font:11px system-ui;color:#bbb;display:flex;gap:12px;padding:10px;align-items:flex-start}
+ figure{margin:0}figcaption{padding:0 0 4px;white-space:nowrap;overflow:hidden}
+ iframe{border:0;background:#fff;border-radius:6px;display:block}
+</style>
+<script>
+ const p = new URLSearchParams(location.search);
+ const routes = (p.get('r') || '/').split(',');
+ const sizes = (p.get('s')||'390x780').split(',');
+ const cells = [];
+ for (const route of routes)
+   for (const s of sizes) {
+     const [w,h] = s.split('x');
+     cells.push(`<figure><figcaption>${route} · ${w}×${h}</figcaption><iframe src="${route}" width="${w}" height="${h}"></iframe></figure>`);
+   }
+ document.write(cells.join(''));
+</script>

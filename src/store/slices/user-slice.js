@@ -62,6 +62,14 @@ export const userApi = createApi({
       },
     }),
 
+    /* Existing route: GET /order/order/:userId, cookie-authenticated. */
+    getOrdersByUserId: builder.query({
+      query: (userId) => ({
+        url: `/order/order/${userId}`,
+        method: "GET",
+      }),
+    }),
+
     updateUserProfile: builder.mutation({
       query: ({ userId, updatedData }) => ({
         url: `/user/update/${userId}`,
@@ -81,4 +89,5 @@ export const {
   useUpdateUserProfileMutation,
   useLogoutMutation,
   useGetVariationByProductQuery,
+  useGetOrdersByUserIdQuery,
 } = userApi;

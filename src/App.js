@@ -9,6 +9,12 @@ import Reselling from "./pages/other/Reselling";
 import Franchise from "./pages/other/Franchise";
 import WholeSale from "./pages/other/WholeSale";
 import Refund from "./pages/other/Refund";
+import ReturnStatus from "./pages/other/ReturnStatus";
+import ProfileDashboard from "./pages/other/ProfileDashboard";
+import ProfileOrders from "./pages/other/ProfileOrders";
+import ProfileEdit from "./pages/other/ProfileEdit";
+import ProfileAddresses from "./pages/other/ProfileAddresses";
+import ProfilePayments from "./pages/other/ProfilePayments";
 
 // home pages
 const HomeFashion = lazy(() => import("./pages/home/HomeHandmade"));
@@ -115,12 +121,13 @@ const EmailVerification = lazy(() => import("./pages/other/EmailVerification"));
 
 const NotFound = lazy(() => import("./pages/other/NotFound"));
 const OrderConfirm = lazy(() => import("./pages/other/OrderConfirm"));
+const PaymentFailed = lazy(() => import("./pages/other/PaymentFailed"));
 const ComingSoon = lazy(() => import("./pages/other/ComingSoon"));
 
-// Temporary cover page while the store is under development. The rest of the
-// app stays routed as-is; the real homepage remains reachable at "/home".
-// Set REACT_APP_COMING_SOON=false to serve the store at "/" again.
-const COMING_SOON = process.env.REACT_APP_COMING_SOON !== "false";
+// Optional pre-launch / maintenance cover page. The store homepage serves "/"
+// by default; set REACT_APP_COMING_SOON=true to put the cover page there
+// instead. The cover page itself stays reachable at "/coming-soon".
+const COMING_SOON = process.env.REACT_APP_COMING_SOON === "true";
 
 const App = () => {
   return (
@@ -141,11 +148,14 @@ const App = () => {
               path={process.env.PUBLIC_URL + "/"}
               element={COMING_SOON ? <ComingSoon /> : <HomeHandmade />}
             />
-            {/* Store homepage — kept reachable for development/testing while
-                the Coming Soon cover page occupies "/". */}
+            {/* Store homepage — alias kept so "/home" stays valid. */}
             <Route
               path={process.env.PUBLIC_URL + "/home"}
               element={<HomeHandmade />}
+            />
+            <Route
+              path={process.env.PUBLIC_URL + "/coming-soon"}
+              element={<ComingSoon />}
             />
 
             {/* Homepages */}
@@ -440,6 +450,12 @@ const App = () => {
               path={process.env.PUBLIC_URL + "/order-confirm"}
               element={<OrderConfirm />}
             />
+            {/* Payment provider cancel/decline landing page. Point the
+                payment session's cancel_url here. */}
+            <Route
+              path={process.env.PUBLIC_URL + "/payment-failed"}
+              element={<PaymentFailed />}
+            />
             <Route
               path={process.env.PUBLIC_URL + "/order-status"}
               element={<OrderStatus />}
@@ -475,6 +491,26 @@ const App = () => {
             <Route
               path={process.env.PUBLIC_URL + "/refund"}
               element={<Refund />}/>
+
+            <Route
+              path={process.env.PUBLIC_URL + "/return-status"}
+              element={<ReturnStatus />}/>
+
+            <Route
+              path={process.env.PUBLIC_URL + "/profile"}
+              element={<ProfileDashboard />}/>
+            <Route
+              path={process.env.PUBLIC_URL + "/profile/orders"}
+              element={<ProfileOrders />}/>
+            <Route
+              path={process.env.PUBLIC_URL + "/profile/edit"}
+              element={<ProfileEdit />}/>
+            <Route
+              path={process.env.PUBLIC_URL + "/profile/addresses"}
+              element={<ProfileAddresses />}/>
+            <Route
+              path={process.env.PUBLIC_URL + "/profile/payments"}
+              element={<ProfilePayments />}/>
 
 
             {/* Not found page */}

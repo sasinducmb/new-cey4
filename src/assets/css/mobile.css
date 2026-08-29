@@ -1,0 +1,752 @@
+/* =====================================================================
+   CEY4HUB — Mobile shell.
+
+   Everything here is gated behind (max-width: 991px) so the finished
+   desktop redesign is untouched. Two jobs:
+     1. the app-style bottom navigation and its category sheet
+     2. the global mobile layer — safe areas, touch targets, and keeping
+        content clear of the fixed bar
+   ===================================================================== */
+
+:root {
+  --c4m-nav-h: 62px;
+  /* Bar height plus the phone's home-indicator inset. */
+  --c4m-nav-space: calc(var(--c4m-nav-h) + env(safe-area-inset-bottom, 0px));
+  --c4m-green: #2e7d32;
+  --c4m-green-deep: #123c33;
+  --c4m-green-bright: #4caf50;
+  --c4m-ink: #24312a;
+  --c4m-muted: #78877c;
+  --c4m-line: #e2e8de;
+}
+
+/* The bar is a phone/tablet affordance only. */
+.c4mnav,
+.c4mnav-sheet {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  /* ---------------------------------------------------------------- *
+   * Bottom navigation
+   * ---------------------------------------------------------------- */
+  .c4mnav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9000;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    height: var(--c4m-nav-h);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: #ffffff;
+    border-top: 1px solid var(--c4m-line);
+    box-shadow: 0 -6px 22px -14px rgba(16, 40, 22, 0.45);
+    font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  .c4mnav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    /* Full-height target: the whole column is tappable, not just the icon. */
+    height: 100%;
+    padding: 0 2px;
+    border: none;
+    background: none;
+    color: var(--c4m-muted);
+    text-decoration: none;
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.16s ease;
+  }
+  .c4mnav__item span:last-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .c4mnav__item.is-active {
+    color: var(--c4m-green);
+    font-weight: 600;
+  }
+  .c4mnav__item.is-active svg {
+    stroke-width: 2.1;
+  }
+  .c4mnav__item:active {
+    color: var(--c4m-green-deep);
+  }
+
+  /* Cart badge */
+  .c4mnav__iconwrap {
+    position: relative;
+    display: inline-flex;
+  }
+  .c4mnav__badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #f2762e;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 17px;
+    text-align: center;
+  }
+
+  /* Raised centre action */
+  .c4mnav__fab {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-top: -18px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #43a047, #2e7d32);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 10px 20px -8px rgba(30, 90, 40, 0.85);
+    border: 3px solid #ffffff;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .c4mnav__fab:active {
+    transform: translateY(1px) scale(0.97);
+  }
+  .c4mnav__fab.is-active {
+    background: linear-gradient(180deg, #2e7d32, #1b5e20);
+    box-shadow: 0 12px 22px -8px rgba(30, 90, 40, 0.95);
+  }
+  .c4mnav__fab svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .c4mnav a:focus-visible,
+  .c4mnav button:focus-visible {
+    outline: 3px solid var(--c4m-green-bright);
+    outline-offset: -3px;
+    border-radius: 10px;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Category sheet
+   * ---------------------------------------------------------------- */
+  .c4mnav-sheet {
+    display: block;
+    position: fixed;
+    inset: 0;
+    /* Above the floating chat widget (9998), which otherwise covers the
+       sheet's primary button. */
+    z-index: 10010;
+    visibility: hidden;
+    pointer-events: none;
+    font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .c4mnav-sheet.is-open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .c4mnav-sheet__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(16, 32, 20, 0.45);
+    opacity: 0;
+    transition: opacity 0.26s ease;
+  }
+  .c4mnav-sheet.is-open .c4mnav-sheet__scrim {
+    opacity: 1;
+  }
+  .c4mnav-sheet__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: min(72vh, 560px);
+    padding: 8px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-radius: 20px 20px 0 0;
+    background: #ffffff;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .c4mnav-sheet.is-open .c4mnav-sheet__panel {
+    transform: translateY(0);
+  }
+  .c4mnav-sheet__grip {
+    width: 40px;
+    height: 4px;
+    margin: 4px auto 10px;
+    border-radius: 999px;
+    background: #d8e0d4;
+  }
+  .c4mnav-sheet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--c4m-line);
+  }
+  .c4mnav-sheet__head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--c4m-ink);
+  }
+  .c4mnav-sheet__head button {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--c4m-line);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--c4m-ink);
+    cursor: pointer;
+    padding: 0;
+  }
+  .c4mnav-sheet__list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+  }
+  .c4mnav-sheet__list button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    /* 52px keeps every row a comfortable thumb target. */
+    min-height: 52px;
+    padding: 12px 4px;
+    border: none;
+    border-bottom: 1px solid #f0f4ee;
+    background: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--c4m-ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .c4mnav-sheet__list button span {
+    color: var(--c4m-muted);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .c4mnav-sheet__list button:active {
+    background: #f4f8f2;
+  }
+  .c4mnav-sheet__empty {
+    margin: 0;
+    padding: 26px 0;
+    text-align: center;
+    color: var(--c4m-muted);
+    font-size: 14px;
+  }
+  .c4mnav-sheet__all {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    margin-top: 12px;
+    border-radius: 10px;
+    background: var(--c4m-green-deep);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .c4mnav-sheet__all:hover,
+  .c4mnav-sheet__all:focus {
+    color: #ffffff;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Global mobile layer
+   * ---------------------------------------------------------------- */
+
+  /* Nothing may end up underneath the fixed bar.
+
+     The theme constrains `body` to the viewport height and lets the
+     content overflow it, so padding on `body` lands far above the end of
+     the page and buys no clearance at all. The reserve therefore goes on
+     the last in-flow block of each page: the footer on standard pages,
+     and the section itself on the ones that hide the footer. */
+  body {
+    padding-bottom: var(--c4m-nav-space);
+  }
+
+  /* 22px is the footer's own bottom padding. */
+  .c4footer {
+    padding-bottom: calc(22px + var(--c4m-nav-space));
+  }
+
+  /* Footer-less screens (auth) still need to clear the bar. */
+  .c4auth {
+    padding-bottom: calc(28px + var(--c4m-nav-space));
+  }
+
+  /* The floating chat button has to sit above the bar, not behind it. */
+  .floating-whatsapp button,
+  [class*="whatsappButton"] {
+    bottom: calc(var(--c4m-nav-space) + 12px) !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .floating-whatsapp button svg,
+  [class*="whatsappButton"] svg {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  /* The cart drawer's own footer clears the bar too. */
+  .c4cart-drawer__foot {
+    padding-bottom: calc(22px + var(--c4m-nav-space));
+  }
+  .c4cart-drawer__panel {
+    height: 100%;
+  }
+
+  /* Drawer sits above the bottom bar when open. */
+  .c4drawer {
+    z-index: 10020;
+  }
+
+  /* Comfortable default touch targets for controls the theme sized for
+     a mouse. Scoped to the redesigned screens so legacy pages are
+     untouched. */
+  .c4shop button,
+  .c4cart button,
+  .c4con button,
+  .c4prod button {
+    min-height: 40px;
+  }
+
+  /* iOS Safari zooms the whole viewport when a focused field is under
+     16px, which then leaves the page scrolled sideways. Applied to every
+     text-entry control rather than per screen, so new forms inherit it. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  /* Screens whose own rules are more specific than the bare element
+     selector above and would otherwise keep their 14px desktop size. */
+  .c4con__field input,
+  .c4con__field textarea,
+  .c4con__field select,
+  .c4auth input,
+  .c4shop__search input,
+  .c4prf__field input,
+  .c4prf__field select,
+  .c4prf__field textarea {
+    font-size: 16px;
+  }
+
+  /* Comfortable touch height for the same controls. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]),
+  select,
+  .c4mnav-sheet__list button {
+    min-height: 44px;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Auth screens
+   *
+   * The card sits in a grid track, so its default `min-width: auto`
+   * lets intrinsic content push it wider than the phone. The desktop
+   * layout puts the two providers side by side and sets them
+   * `white-space: nowrap`, which sets that intrinsic width — and the
+   * card then overflows, clipping "Forgot Password" and the second
+   * provider button. Stacking them on phones removes the cause.
+   * ---------------------------------------------------------------- */
+  .c4auth-shell,
+  .c4auth-shell > * {
+    min-width: 0;
+  }
+  .c4auth-card,
+  .c4auth.is-compact .c4auth-card {
+    min-width: 0;
+    max-width: 100%;
+    padding: 22px 18px;
+  }
+
+  .c4auth.is-compact .c4auth-social,
+  .c4auth-social {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .c4auth.is-compact .c4auth-social .c4auth-btn,
+  .c4auth-social .c4auth-btn {
+    /* 46px touch target; wrapping allowed so the label can never set an
+       intrinsic width wider than the screen. */
+    min-height: 46px;
+    padding: 11px 14px;
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  /* The sign-up / guest footnote wraps instead of running off the edge. */
+  .c4auth-footnote,
+  .c4auth.is-compact .c4auth-footnote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 6px;
+    font-size: 13px;
+  }
+  .c4auth-footnote a,
+  .c4auth-footnote .c4auth-link {
+    margin-left: 0;
+  }
+
+  /* Form rows go single-column on a phone. */
+  .c4auth-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================================================== *
+ * Navigation drawer (hamburger)
+ *
+ * Replaces the legacy theme off-canvas. The `.active` class contract is
+ * unchanged, so every existing trigger still opens it.
+ * ==================================================================== */
+.c4drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  visibility: hidden;
+  pointer-events: none;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.c4drawer.active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.c4drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 24, 16, 0.5);
+  opacity: 0;
+  transition: opacity 0.26s ease;
+}
+.c4drawer.active .c4drawer__scrim {
+  opacity: 1;
+}
+
+.c4drawer__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(86vw, 340px);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  box-shadow: 6px 0 30px -10px rgba(10, 30, 16, 0.5);
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.c4drawer.active .c4drawer__panel {
+  transform: translateX(0);
+}
+
+/* ---- Dark head ---- */
+.c4drawer__head {
+  flex: 0 0 auto;
+  background: #111417;
+  color: #ffffff;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 16px;
+}
+.c4drawer__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.c4drawer__logo {
+  line-height: 0;
+}
+.c4drawer__logo img {
+  height: 32px;
+  width: auto;
+}
+.c4drawer__close {
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.c4drawer__account {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  text-decoration: none;
+}
+.c4drawer__account:hover,
+.c4drawer__account:focus {
+  color: #ffffff;
+}
+.c4drawer__avatar {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #43a047, #2e7d32);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+.c4drawer__acctext {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.c4drawer__acctext strong,
+.c4drawer__acctext small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.c4drawer__acctext strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.c4drawer__acctext small {
+  font-size: 11.5px;
+  opacity: 0.66;
+  margin-top: 1px;
+}
+.c4drawer__account .c4drawer__chev {
+  flex: 0 0 auto;
+  opacity: 0.55;
+  display: flex;
+}
+
+/* ---- Scrolling body ---- */
+.c4drawer__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 12px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+.c4drawer__search {
+  position: relative;
+  margin-bottom: 16px;
+}
+.c4drawer__searchicon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  color: #8a9a8e;
+  pointer-events: none;
+}
+.c4drawer__search input {
+  width: 100%;
+  /* 46px target; 16px text so iOS does not zoom on focus. */
+  height: 46px;
+  padding: 0 14px 0 40px;
+  border: 1px solid #e2e8de;
+  border-radius: 12px;
+  background: #f6f9f4;
+  font-size: 16px;
+  color: #24312a;
+  outline: none;
+}
+.c4drawer__search input:focus {
+  border-color: #4caf50;
+  background: #ffffff;
+}
+
+.c4drawer__label {
+  margin: 16px 0 6px;
+  padding: 0 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #93a397;
+}
+.c4drawer__label:first-of-type {
+  margin-top: 0;
+}
+
+.c4drawer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.c4drawer__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* 50px keeps every row a comfortable thumb target. */
+  min-height: 50px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  color: #24312a;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.c4drawer__rowicon {
+  flex: 0 0 auto;
+  display: flex;
+  color: #6d7d72;
+}
+.c4drawer__rowlabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.c4drawer__count {
+  flex: 0 0 auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #eaf4ea;
+  color: #2e7d32;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+.c4drawer__row .c4drawer__chev {
+  flex: 0 0 auto;
+  display: flex;
+  color: #c2cec6;
+}
+.c4drawer__row:hover,
+.c4drawer__row:focus {
+  background: #f4f8f2;
+  color: #24312a;
+}
+.c4drawer__row.is-active {
+  background: #eaf4ea;
+  color: #1b5e20;
+  font-weight: 600;
+}
+.c4drawer__row.is-active .c4drawer__rowicon {
+  color: #2e7d32;
+}
+
+/* ---- Contact + social ---- */
+.c4drawer__foot {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eef2ec;
+}
+.c4drawer__contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 8px;
+  color: #55655b;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.c4drawer__contact:hover,
+.c4drawer__contact:focus {
+  color: #2e7d32;
+}
+.c4drawer__contact svg {
+  flex: 0 0 auto;
+  color: #8a9a8e;
+}
+.c4drawer__social {
+  display: flex;
+  gap: 10px;
+  padding: 12px 8px 0;
+}
+.c4drawer__social a {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8de;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #55655b;
+  font-size: 15px;
+}
+.c4drawer__social a:hover,
+.c4drawer__social a:focus {
+  border-color: #4caf50;
+  background: #f4f8f2;
+  color: #2e7d32;
+}
+
+.c4drawer a:focus-visible,
+.c4drawer button:focus-visible {
+  outline: 3px solid #4caf50;
+  outline-offset: -3px;
+}
+
+/* The drawer is a phone/tablet affordance; the desktop nav covers >=992px. */
+@media (min-width: 992px) {
+  .c4drawer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c4mnav-sheet__panel,
+  .c4mnav-sheet__scrim,
+  .c4mnav__fab,
+  .c4drawer__panel,
+  .c4drawer__scrim {
+    transition: none;
+  }
+}

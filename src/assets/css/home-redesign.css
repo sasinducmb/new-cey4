@@ -35,7 +35,9 @@
  * ------------------------------------------------------------------ */
 .c4hero {
   position: relative;
-  background: var(--c4h-green);
+  background:
+    radial-gradient(120% 90% at 78% 100%, rgba(139, 195, 74, 0.16) 0%, rgba(139, 195, 74, 0) 60%),
+    linear-gradient(115deg, var(--c4h-green-deep) 0%, var(--c4h-green) 55%, #3b6236 100%);
   border-radius: 14px;
   overflow: hidden;
   margin: 8px 0 0;
@@ -57,75 +59,142 @@
   flex: 0 0 100%;
   min-width: 100%;
 }
+
+/* The hero keeps its own, narrower measure than the rest of the page so the
+   copy and the artwork stay visually paired instead of drifting to opposite
+   edges of an ultra-wide container. */
+.c4wide--hero { max-width: 1440px; }
+
 .c4hero__inner {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   align-items: center;
-  gap: 24px;
-  padding: 58px 0;
-  min-height: 400px;
+  column-gap: clamp(24px, 3vw, 56px);
+  padding: clamp(32px, 4vw, 56px) 0 0;
+  min-height: 420px;
 }
-.c4hero__content { color: #fff; }
-.c4hero__title {
-  font-size: 34px;
-  line-height: 1.15;
-  font-weight: 800;
-  margin: 0 0 10px;
-  letter-spacing: -0.5px;
-  color: #16240d; /* dark charcoal-green, matches the reference banner */
+
+.c4hero__content {
+  color: #fff;
+  max-width: 520px;
+  padding-bottom: clamp(32px, 4vw, 56px);
 }
-.c4hero__subtitle {
-  font-size: 21px;
+.c4hero__eyebrow {
+  display: inline-block;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--c4h-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cfe8a8;
+  background: rgba(139, 195, 74, 0.16);
+  border: 1px solid rgba(139, 195, 74, 0.34);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin: 0 0 16px;
+}
+.c4hero__title {
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1.08;
+  font-weight: 800;
   margin: 0 0 14px;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
 }
 .c4hero__text {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #dfe7db;
-  max-width: 440px;
-  margin: 0 0 22px;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.65;
+  color: #d9e6d0;
+  max-width: 46ch;
+  margin: 0 0 28px;
 }
 .c4hero__btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   background: var(--c4h-orange);
   color: #fff;
   font-size: 15px;
   font-weight: 700;
   border: none;
-  border-radius: 8px;
-  padding: 12px 26px;
+  border-radius: 10px;
+  padding: 14px 28px;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.05s ease;
-  box-shadow: 0 10px 22px -10px rgba(240, 124, 28, 0.8);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 14px 26px -12px rgba(240, 124, 28, 0.75);
 }
-.c4hero__btn:hover { background: var(--c4h-orange-dark); color: #fff; }
-.c4hero__btn:active { transform: translateY(1px); }
+.c4hero__btn svg { transition: transform 0.2s ease; }
+.c4hero__btn:hover {
+  background: var(--c4h-orange-dark);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -12px rgba(240, 124, 28, 0.85);
+}
+.c4hero__btn:hover svg { transform: translateX(3px); }
+.c4hero__btn:active { transform: translateY(0); }
 
+/* Artwork is a wide, panoramic cut-out: let it fill its column edge to edge
+   and sit on the bottom of the band rather than floating in the middle. */
 .c4hero__media {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  align-self: end;
+  min-width: 0;
+}
+.c4hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.35));
+}
+
+/* Arrows */
+.c4hero__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
-.c4hero__media img {
-  max-width: 100%;
-  max-height: 330px;
-  height: auto;
-  object-fit: contain;
+.c4hero:hover .c4hero__arrow,
+.c4hero__arrow:focus-visible { opacity: 1; }
+.c4hero__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
 }
+.c4hero__arrow--prev { left: clamp(10px, 1.6vw, 26px); }
+.c4hero__arrow--next { right: clamp(10px, 1.6vw, 26px); }
 
-/* Dots */
-.c4hero__dots {
+/* Dots — aligned to the copy column, so they never sit on top of the
+   artwork now that it reaches the bottom of the band. */
+.c4hero__dotbar {
   position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  z-index: 3;
+  pointer-events: none;
+}
+.c4hero__dots {
   display: flex;
   gap: 8px;
-  z-index: 3;
+  pointer-events: auto;
 }
 .c4hero__dot {
   width: 9px;
@@ -137,7 +206,16 @@
   padding: 0;
   transition: all 0.2s ease;
 }
+.c4hero__dot:hover { background: rgba(255, 255, 255, 0.75); }
 .c4hero__dot.is-active { background: #fff; width: 22px; border-radius: 5px; }
+
+/* Visible keyboard focus across the hero controls */
+.c4hero__dot:focus-visible,
+.c4hero__arrow:focus-visible,
+.c4hero__btn:focus-visible {
+  outline: 3px solid #cfe8a8;
+  outline-offset: 3px;
+}
 
 /* ------------------------------------------------------------------ *
  * Shop by Category
@@ -253,15 +331,16 @@
   gap: 18px;
 }
 .c4tile {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: var(--c4h-tile);
+  gap: 10px;
+  background: linear-gradient(135deg, var(--c4h-tile-2) 0%, var(--c4h-tile) 100%);
   border: 2px solid transparent;
   border-radius: 14px;
-  padding: 16px 18px;
-  min-height: 128px;
+  padding: 16px 0 16px 20px;
+  min-height: 138px;
   text-decoration: none;
   color: inherit;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
@@ -272,23 +351,49 @@
   box-shadow: 0 14px 28px -16px rgba(20, 50, 30, 0.45);
   border-color: var(--c4h-green-dark);
 }
-.c4tile.is-active { border-color: var(--c4h-green-dark); background: var(--c4h-tile-2); }
+.c4tile:focus-visible {
+  outline: 3px solid var(--c4h-green-dark);
+  outline-offset: 2px;
+}
+.c4tile.is-active { border-color: var(--c4h-green-dark); }
 .c4tile__name {
   font-size: 17px;
   font-weight: 700;
   color: var(--c4h-ink);
   line-height: 1.25;
-  flex: 1;
+  z-index: 1;
 }
+/* A quiet affordance so each tile reads as a link, not just a label. */
+.c4tile__name::after {
+  content: "Shop now \2192";
+  display: block;
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--c4h-green-dark);
+  opacity: 0.75;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.c4tile:hover .c4tile__name::after { opacity: 1; transform: translateX(3px); }
+
+/* The category artwork is a wide transparent cut-out: let it fill the right
+   half of the tile and bleed off the edge instead of shrinking into a box. */
 .c4tile__img {
-  flex: 0 0 auto;
-  width: 118px;
-  height: 96px;
+  align-self: stretch;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  min-width: 0;
 }
-.c4tile__img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.c4tile__img img {
+  width: 100%;
+  height: 100%;
+  max-height: 112px;
+  object-fit: contain;
+  object-position: center right;
+  transition: transform 0.25s ease;
+}
+.c4tile:hover .c4tile__img img { transform: scale(1.05); }
 
 /* ------------------------------------------------------------------ *
  * Stats banner + Bulk / Premium cards
@@ -486,21 +591,27 @@
 
 .c4na__media {
   position: relative;
-  height: 190px;
+  /* Square tile: product photos are square (580x580) and carry the CEY4HUB
+     watermark in a corner, so the tile has to match their aspect ratio —
+     a short tile clipped the top and bottom of every photo. */
+  display: block;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  max-height: 300px;
   border-radius: 12px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   /* Uniform white tile so product photos with baked-in white backgrounds
      blend in seamlessly and every card looks balanced. */
   background: #fff;
   padding: 6px;
 }
 .c4na__media img {
+  display: block;
   width: 100%;
   height: 100%;
+  /* contain + a definite box height = the whole photo, watermark included. */
   object-fit: contain;
+  object-position: center;
 }
 .c4na__badge {
   position: absolute;
@@ -544,9 +655,15 @@
   justify-content: center;
   box-shadow: 0 6px 14px -6px rgba(30, 90, 40, 0.9);
   transition: transform 0.15s ease, background 0.2s ease;
-  z-index: 2;
+  /* Above the hover scrim so it stays legible and clickable while the
+     Buy Now CTA is showing. */
+  z-index: 4;
 }
 .c4na__cart:hover { background: linear-gradient(180deg, #2e7d32, #1b5e20); transform: scale(1.06); }
+.c4na__cart:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
 
 /* Buy Now — centered CTA that appears on hover */
 .c4na__buy {
@@ -575,8 +692,15 @@
   transform: translate(-50%, -50%);
 }
 .c4na__buy:hover { background: linear-gradient(180deg, #2e7d32, #1b5e20); }
-/* fade the round cart out while Buy Now is shown, to avoid overlap */
-.c4na__card:hover .c4na__cart { opacity: 0; visibility: hidden; }
+.c4na__buy:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+/* Buy Now and Add-to-cart are two different actions and both stay
+   reachable on hover: the CTA sits in the middle of the tile, the round
+   cart button keeps the bottom-right corner. (The cart used to be faded
+   out on card hover, which made it impossible to click with a mouse —
+   it vanished the moment you moved towards it.) */
 
 .c4na__body { padding: 12px 4px 2px; }
 .c4na__name {
@@ -610,9 +734,21 @@
 }
 .c4na__star { color: #f5a623; }
 
-@media (max-width: 1200px) { .c4na__grid { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 900px) { .c4na__grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 620px) { .c4na__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1200px) { .c4na__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .c4na__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Phones and small tablets: two per row, same breakpoint and gap the shop
+   grid uses, so New Arrivals / Most Popular / More to Love pair up exactly
+   like the shop listing. minmax(0, 1fr) stops a long product name from
+   widening its column and squeezing the second card off the row. */
+@media (max-width: 700px) {
+  .c4na__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+/* On very narrow phones the square tile gets short enough that a centred
+   CTA would run into the bottom-right cart button; lift it clear. */
+@media (max-width: 380px) {
+  .c4na__buy { padding: 8px 16px; font-size: 12px; }
+  .c4na__card:hover .c4na__buy { transform: translate(-50%, calc(-50% - 14px)); }
+}
 @media (max-width: 560px) {
   .c4na__viewall { position: static; transform: none; display: block; margin-top: 6px; }
   .c4na__head { flex-direction: column; }
@@ -671,9 +807,11 @@
   letter-spacing: 0.4px;
 }
 
-@media (max-width: 1200px) { .c4mp__grid { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 900px) { .c4mp__grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 620px) { .c4mp__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1200px) { .c4mp__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .c4mp__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .c4mp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
 
 /* ------------------------------------------------------------------ *
  * More to Love (green cards, no badge, 2 rows) — reuses .c4na__grid
@@ -886,17 +1024,85 @@
 /* ------------------------------------------------------------------ *
  * Responsive
  * ------------------------------------------------------------------ */
+@media (max-width: 1199px) {
+  .c4hero__inner { min-height: 380px; }
+  .c4hero__media img { max-height: 300px; }
+}
 @media (max-width: 991px) {
   .c4cat__layout { grid-template-columns: 1fr; }
   .c4promo { min-height: 360px; }
-  .c4hero__inner { padding: 28px 30px; }
-  .c4hero__title { font-size: 28px; }
+  .c4hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 340px;
+    column-gap: 20px;
+  }
+  .c4hero__content { max-width: none; }
+  .c4hero__media img { max-height: 250px; }
+  .c4hero__arrow { opacity: 1; }
 }
-@media (max-width: 767px) {
-  .c4hero__inner { grid-template-columns: 1fr; text-align: center; }
-  .c4hero__media { order: -1; }
+/* Below this the two columns can no longer hold a readable line length
+   side by side, so the hero stacks. */
+@media (max-width: 900px) {
+  .c4hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    row-gap: 4px;
+    padding-top: 28px;
+    min-height: 0;
+  }
+  .c4hero__content {
+    max-width: 100%;
+    padding-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
   .c4hero__text { margin-left: auto; margin-right: auto; }
-  .c4hero__media img { max-height: 200px; }
+  .c4hero__media { align-self: auto; }
+  .c4hero__media img { max-height: 220px; }
+  .c4hero__dotbar { position: static; bottom: auto; padding: 14px 0 18px; }
+  .c4hero__dots { justify-content: center; }
+  .c4hero__arrow { display: none; }
+  /* Single-column tiles get very wide — cap the artwork so the name and the
+     image stay visually paired instead of drifting to opposite edges. */
   .c4cat__grid { grid-template-columns: 1fr; }
-  .c4tile__img { width: 100px; height: 84px; }
+  .c4tile { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); padding-right: 8px; }
+}
+
+/* Phones: category tiles go two-up like the shop grid. The tile stacks so
+   the name and the artwork each get the full (now much narrower) width. */
+@media (max-width: 620px) {
+  .c4cat__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .c4tile {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    gap: 8px;
+    padding: 14px 14px 0;
+    min-height: 168px;
+  }
+  .c4tile__name { font-size: 14px; }
+  .c4tile__name::after { margin-top: 5px; font-size: 11.5px; }
+  .c4tile__img { justify-content: center; }
+  .c4tile__img img {
+    max-height: 92px;
+    object-position: center bottom;
+  }
+}
+
+/* Two-up product cards on a phone: trim the chrome so both cards keep a
+   square photo and a readable name instead of overflowing the row.
+   Applies to New Arrivals, Most Popular and More to Love (shared card). */
+@media (max-width: 560px) {
+  .c4na__card { padding: 8px 8px 10px; border-radius: 12px; }
+  .c4na__media { padding: 4px; border-radius: 10px; }
+  .c4na__body { padding: 9px 2px 0; }
+  .c4na__name { font-size: 13px; }
+  .c4na__price { font-size: 14px; }
+  .c4na__old { font-size: 11px; margin-left: 4px; }
+  .c4na__meta { font-size: 11px; }
+  /* The green banner's side padding was eating the row's width. */
+  .c4mp__banner { padding: 20px 14px 24px; }
 }

@@ -42,13 +42,15 @@ const MobileNavMenu = () => {
             {t('contact_us')}
           </Link>
         </li>
+        {/* Collaboration entry hidden for now.
         <li>
           <Link to={process.env.PUBLIC_URL + '/collabaration'}>
             {t('Collaboration')}
           </Link>
         </li>
+        */}
         <li>
-          <Link to={process.env.PUBLIC_URL + '/my-account'}>
+          <Link to={process.env.PUBLIC_URL + '/profile'}>
             {t('my_account')}
           </Link>
         </li>

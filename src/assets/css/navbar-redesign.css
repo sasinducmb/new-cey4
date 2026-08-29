@@ -173,6 +173,65 @@
 .c4nav .header-right-wrap .same-style:hover > a,
 .c4nav .header-right-wrap .same-style:hover > button { color: var(--c4n-green); }
 .c4nav .same-style.cart-wrap .shopping-cart-content { top: 48px; }
+/* The theme only caps this panel's height on tablet/mobile, so on desktop a
+   cart with a few items grew taller than the screen and the item rows —
+   images included — ended up above the top of the viewport with no way to
+   reach them. Cap it and let the list scroll inside instead. */
+.c4nav .same-style.cart-wrap .shopping-cart-content {
+  display: flex;
+  flex-direction: column;
+  max-height: min(560px, calc(100vh - 130px));
+  padding: 14px 18px;
+}
+.c4nav .same-style.cart-wrap .shopping-cart-content > ul {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* The theme's row padding overflows the panel by ~20px and produced a
+     stray horizontal scrollbar under the list. */
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding-right: 4px;
+}
+/* Give the price room instead of letting it sit under the quantity. */
+.c4nav .same-style.cart-wrap .shopping-cart-content .single-shopping-cart {
+  gap: 12px;
+  padding-right: 4px;
+}
+/* The delete button is absolutely positioned top-right of the row, so the
+   title needs to keep clear of it instead of running underneath. */
+.c4nav .same-style.cart-wrap .shopping-cart-content .shopping-cart-title h4 {
+  margin-bottom: 4px;
+  padding-right: 34px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.c4nav .same-style.cart-wrap .shopping-cart-content .shopping-cart-title h6 {
+  margin-bottom: 2px;
+}
+.c4nav .same-style.cart-wrap .shopping-cart-content .shopping-cart-title span {
+  font-weight: 700;
+  color: #24312a;
+}
+.c4nav .same-style.cart-wrap .shopping-cart-content .shopping-cart-total,
+.c4nav .same-style.cart-wrap .shopping-cart-content .shopping-cart-btn {
+  flex: 0 0 auto;
+}
+/* Keep the thumbnails square and whole — product shots carry a corner
+   watermark that a cropping fit would cut off. */
+.c4nav .same-style.cart-wrap .shopping-cart-content .shopping-cart-img {
+  width: 66px;
+  min-width: 66px;
+}
+.c4nav .same-style.cart-wrap .shopping-cart-content .shopping-cart-img img {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  background: #f4f6f2;
+  border: 1px solid #e2e8de;
+  border-radius: 8px;
+}
 
 /* ------------------------------------------------------------------ *
  * Main (white) nav bar
@@ -365,18 +424,93 @@
   background: var(--c4n-black);
   color: #fff;
   align-items: center;
-  gap: 14px;
-  padding: 12px 0;
+  /* Tight gap: at 360px every item has to earn its width. */
+  gap: 8px;
+  padding: 10px 12px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
 }
-.c4nav-mobilebar .c4nav-logo img { height: 34px; }
-.c4nav-mobilebar__spacer { flex: 1; }
+.c4nav-mobilebar .c4nav-logo { flex: 0 0 auto; line-height: 0; }
+.c4nav-mobilebar .c4nav-logo img { height: 30px; width: auto; }
+.c4nav-mobilebar__spacer { flex: 1 1 auto; min-width: 4px; }
+
 .c4nav-hamburger {
+  flex: 0 0 auto;
+  /* 40px keeps the tap target comfortable without widening the bar. */
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -8px;
+  padding: 0;
   background: none;
   border: none;
   color: #fff;
   font-size: 26px;
   cursor: pointer;
   line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Deliver-to and language stack onto two lines, as in the reference.
+   Without the block display the inline text wraps mid-phrase
+   ("Deliver / to London"). */
+.c4nav-mobilebar__deliver {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #fff;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.c4nav-mobilebar__deliver svg { flex: 0 0 auto; color: var(--c4n-green); }
+.c4nav-mobilebar__deliver small,
+.c4nav-mobilebar__deliver strong {
+  display: block;
+}
+.c4nav-mobilebar__deliver small {
+  font-size: 9px;
+  font-weight: 400;
+  opacity: 0.72;
+}
+.c4nav-mobilebar__deliver strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.c4nav-mobilebar__lang {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.c4nav-mobilebar__icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+.c4nav-mobilebar__icon:last-child { margin-right: -6px; }
+.c4nav-mobilebar__icon:hover,
+.c4nav-mobilebar__icon:focus { color: var(--c4n-green); }
+.c4nav-mobilebar__icon .c4nav-badge {
+  top: 2px;
+  right: 1px;
+}
+
+/* Narrow phones: drop the delivery block rather than let it squeeze the
+   logo. The same control still lives in the off-canvas menu. */
+@media (max-width: 359px) {
+  .c4nav-mobilebar__deliver { display: none; }
 }
 
 @media (max-width: 991px) {

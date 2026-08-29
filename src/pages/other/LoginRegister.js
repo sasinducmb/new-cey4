@@ -212,8 +212,8 @@ const LoginRegister = () => {
         titleTemplate={isRegister ? "Register" : "Login"}
         description="Sign in or create your CEY4HUB account."
       />
-      <LayoutOne headerTop="visible">
-        <div className="c4auth">
+      <LayoutOne headerTop="visible" hideFooter={!isRegister}>
+        <div className={`c4auth${isRegister ? "" : " is-compact"}`}>
           <div
             className="c4auth-botanical"
             style={{ backgroundImage: `linear-gradient(rgba(226,235,216,0.55),rgba(226,235,216,0.55)), url(${BOTANICAL})` }}
@@ -327,10 +327,11 @@ const LoginRegister = () => {
                         className="c4auth-link"
                         onClick={() => setActiveTab("register")}
                       >
-                        Create one free →
+                        Create one free
                       </span>
-                    </p>
-                    <p className="c4auth-footnote" style={{ marginTop: 4 }}>
+                      <span className="c4auth-footnote__sep" aria-hidden="true">
+                        ·
+                      </span>
                       <span className="c4auth-link" onClick={() => navigate("/")}>
                         Continue as Guest →
                       </span>

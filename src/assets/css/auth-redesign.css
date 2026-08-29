@@ -692,3 +692,137 @@
   .c4auth-otp input { width: 44px; height: 52px; font-size: 20px; }
   .c4auth-radios { flex-direction: column; }
 }
+
+/* ------------------------------------------------------------------ *
+ * Compact sign-in
+ *
+ * The sign-in tab is short enough to sit on one screen, so it drops the
+ * site footer (see LayoutOne's hideFooter) and tightens its own spacing
+ * until the card clears the viewport without scrolling. The register tab
+ * keeps the roomier spacing — it has far too many fields to ever fit.
+ * ------------------------------------------------------------------ */
+.c4auth.is-compact .c4auth-botanical {
+  min-height: calc(100vh - 127px);
+  padding: 12px 20px;
+}
+
+.c4auth.is-compact .c4auth-card {
+  padding: 18px 34px 20px;
+}
+
+.c4auth.is-compact .c4auth-tabs {
+  padding: 4px;
+  margin-bottom: 10px;
+}
+.c4auth.is-compact .c4auth-tab {
+  padding: 7px 24px;
+}
+
+.c4auth.is-compact .c4auth-card__header {
+  margin-bottom: 10px;
+}
+.c4auth.is-compact .c4auth-title {
+  font-size: 22px;
+  margin-bottom: 3px;
+}
+.c4auth.is-compact .c4auth-subtitle {
+  font-size: 13px;
+}
+
+.c4auth.is-compact .c4auth-field {
+  margin-bottom: 10px;
+}
+.c4auth.is-compact .c4auth-check {
+  margin-bottom: 2px;
+}
+
+.c4auth.is-compact .c4auth-divider {
+  margin: 12px 0;
+}
+
+/* Two providers side by side rather than stacked — the single biggest
+   saving on the card's height. */
+.c4auth.is-compact .c4auth-social {
+  flex-direction: row;
+  gap: 10px;
+}
+.c4auth.is-compact .c4auth-social .c4auth-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+
+.c4auth.is-compact .c4auth-footnote {
+  margin-top: 9px;
+}
+.c4auth-footnote__sep {
+  margin: 0 8px;
+  color: var(--c4-line);
+}
+
+/* Short viewports (laptops with browser chrome) trim a little further. */
+@media (max-height: 780px) {
+  .c4auth.is-compact .c4auth-card {
+    padding: 14px 30px 16px;
+  }
+  .c4auth.is-compact .c4auth-brand__logo {
+    width: min(260px, 62%);
+  }
+  .c4auth.is-compact .c4auth-field {
+    margin-bottom: 8px;
+  }
+  .c4auth.is-compact .c4auth-divider {
+    margin: 9px 0;
+  }
+}
+
+/* Very short screens (small phones in landscape-ish aspect) need the last
+   few pixels back. */
+@media (max-height: 680px) {
+  .c4auth.is-compact .c4auth-card {
+    padding: 12px 24px 14px;
+  }
+  .c4auth.is-compact .c4auth-card__header {
+    margin-bottom: 7px;
+  }
+  .c4auth.is-compact .c4auth-title {
+    font-size: 20px;
+  }
+  .c4auth.is-compact .c4auth-field {
+    margin-bottom: 6px;
+  }
+  .c4auth.is-compact .c4auth-divider {
+    margin: 7px 0;
+  }
+}
+
+/* Narrower columns wrap the provider buttons and the footnote onto second
+   lines, which is exactly the height that pushes the card off screen. */
+@media (max-width: 1100px) {
+  .c4auth.is-compact .c4auth-social .c4auth-btn {
+    padding: 10px 8px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .c4auth.is-compact .c4auth-footnote {
+    font-size: 12px;
+  }
+  .c4auth.is-compact .c4auth-footnote__sep {
+    margin: 0 5px;
+  }
+}
+
+/* Stacked layout: the site header already carries the logo, so the brand
+   panel steps aside rather than pushing the form below the fold. */
+@media (max-width: 900px) {
+  .c4auth.is-compact .c4auth-botanical {
+    min-height: calc(100vh - 127px);
+  }
+  .c4auth.is-compact .c4auth-brand {
+    display: none;
+  }
+  .c4auth.is-compact .c4auth-social {
+    flex-direction: row;
+  }
+}

@@ -91,7 +91,7 @@ const IconGroup = ({ iconWhiteClass }) => {
         <div className="d-flex align-items-center">
           <i className="pe-7s-user-female" style={{ fontSize: '24px', marginRight: '4px' }} />
           <Link
-            to="/my-account"
+            to="/profile"
             style={{ color: 'green', fontWeight: 'bold', textDecoration: 'none' }}
           >
             My Account
