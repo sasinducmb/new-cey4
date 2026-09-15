@@ -9,8 +9,11 @@ import MostPopular from "../../components/newdesign/MostPopular";
 import MoreToLove from "../../components/newdesign/MoreToLove";
 import IconBar from "../../components/newdesign/IconBar";
 import NewsletterBar from "../../components/newdesign/NewsletterBar";
+import useImageProtection from "../../hooks/use-image-protection";
 
 const HomeHandmade = () => {
+  useImageProtection();
+
   return (
     <Fragment>
       <SEO

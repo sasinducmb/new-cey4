@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
+import useImageProtection from "../../hooks/use-image-protection";
 import ShopHero from "../../components/shop-redesign/ShopHero";
 import ShopFilters from "../../components/shop-redesign/ShopFilters";
 import ShopToolbar from "../../components/shop-redesign/ShopToolbar";
@@ -27,6 +28,7 @@ const matchesMaterial = (product, option) => {
 };
 
 const ShopGridStandard = () => {
+  useImageProtection();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();

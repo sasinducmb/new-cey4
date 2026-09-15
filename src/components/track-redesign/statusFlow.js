@@ -8,10 +8,18 @@
  * so no order that used to show a step will stop showing it.
  */
 
-const CONFIRMED = ["confirmed", "processing", "Dispatch", "Delivered"];
-const PROCESSING = ["processing", "Dispatch", "Delivered"];
-const DISPATCHED = ["Dispatch", "Delivered"];
-const DELIVERED = ["Delivered"];
+/*
+ * Compared case-insensitively: the dashboard has written both "Confirmed" and
+ * "confirmed" over time, and an exact match left those orders showing no
+ * progress at all.
+ */
+const norm = (status) => String(status || "").trim().toLowerCase();
+const has = (list, status) => list.includes(norm(status));
+
+const CONFIRMED = ["confirmed", "processing", "dispatch", "delivered"];
+const PROCESSING = ["processing", "dispatch", "delivered"];
+const DISPATCHED = ["dispatch", "delivered"];
+const DELIVERED = ["delivered"];
 
 export const TRACK_STEPS = [
   {
@@ -42,7 +50,7 @@ export const TRACK_STEPS = [
 
 /* Pending orders sit before step one, so nothing is marked reached yet. */
 export const getStepStates = (status) => {
-  const reachedFlags = TRACK_STEPS.map((step) => step.reached.includes(status));
+  const reachedFlags = TRACK_STEPS.map((step) => has(step.reached, status));
   const currentIndex = reachedFlags.lastIndexOf(true);
 
   return TRACK_STEPS.map((step, index) => ({
@@ -66,18 +74,18 @@ const DISPLAY_LABELS = {
   pending: "Pending",
   confirmed: "Confirmed",
   processing: "Processing",
-  Dispatch: "Dispatched",
-  Delivered: "Delivered",
+  dispatch: "Dispatched",
+  delivered: "Delivered",
 };
 
 export const getStatusLabel = (status) =>
-  DISPLAY_LABELS[status] ||
+  DISPLAY_LABELS[norm(status)] ||
   String(status || "pending").replace(/^\w/, (c) => c.toUpperCase());
 
 /* Drives the badge colour: neutral while waiting, green once complete. */
 export const getStatusTone = (status) => {
-  if (status === "Delivered") return "done";
-  if (DISPATCHED.includes(status)) return "transit";
-  if (CONFIRMED.includes(status)) return "active";
+  if (has(DELIVERED, status)) return "done";
+  if (has(DISPATCHED, status)) return "transit";
+  if (has(CONFIRMED, status)) return "active";
   return "wait";
 };

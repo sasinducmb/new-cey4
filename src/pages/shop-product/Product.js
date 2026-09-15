@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
+import useImageProtection from "../../hooks/use-image-protection";
 import NewsletterBar from "../../components/newdesign/NewsletterBar";
 import ProductGallery from "../../components/product-redesign/ProductGallery";
 import ProductPurchasePanel from "../../components/product-redesign/ProductPurchasePanel";
@@ -16,6 +17,7 @@ import {
 } from "../../store/slices/user-slice";
 
 const Product = () => {
+  useImageProtection();
   const { id } = useParams();
 
   const { products, status } = useSelector((state) => state.product);

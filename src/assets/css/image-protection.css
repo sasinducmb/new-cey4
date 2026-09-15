@@ -1,0 +1,28 @@
+/* Image protection — active only while body has .c4-img-protect
+   (added by hooks/use-image-protection.js on home, shop and product pages). */
+
+body.c4-img-protect img {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none; /* iOS long-press "Save Image" */
+}
+
+body.c4-img-protect img,
+body.c4-img-protect .yarl__slide_image {
+  transition: filter 0.15s ease;
+}
+
+/* Blurred while the window is unfocused or a screenshot key was pressed */
+body.c4-img-protect.c4-img-hidden img,
+body.c4-img-protect.c4-img-hidden .yarl__slide_image {
+  filter: blur(24px);
+}
+
+/* Nothing to print */
+@media print {
+  body.c4-img-protect img,
+  body.c4-img-protect .yarl__slide_image {
+    visibility: hidden !important;
+  }
+}

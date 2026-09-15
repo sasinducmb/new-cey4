@@ -28,6 +28,7 @@ import "./assets/css/about-redesign.css";
 import "./assets/css/contact-redesign.css";
 import "./assets/css/cart-drawer.css";
 import "./assets/css/mobile.css";
+import "./assets/css/image-protection.css";
 import "./i18n";
 
 
