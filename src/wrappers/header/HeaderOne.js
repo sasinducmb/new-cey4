@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import MenuCart from "../../components/header/sub-components/MenuCart";
 import MobileMenu from "../../components/header/MobileMenu";
 import { useGetUserProfileQuery } from "../../store/slices/user-slice";
+import { CHRISTMAS_THEME } from "../../config/seasonal";
 
 const NAV_LOGO = process.env.PUBLIC_URL + "/assets/img/logo/navlogo.png";
 
@@ -73,6 +74,16 @@ const HeaderOne = ({ layout }) => {
 
   return (
     <header className="c4nav header-area clearfix">
+      {CHRISTMAS_THEME && (
+        <Link className="c4xmas-bar" to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
+          <span className="c4xmas-bar__icon" aria-hidden="true">🎄</span>
+          <span>
+            <strong>Merry Christmas from Cey4Hub!</strong>
+            <span className="c4xmas-bar__more"> Eco-friendly gifts, handmade with love.</span>
+          </span>
+          <span className="c4xmas-bar__cta">Shop gifts &rarr;</span>
+        </Link>
+      )}
       {/* ---------------- Mobile bar ---------------- */}
       {/* Mirrors the mobile reference: menu, logo, then delivery / language
           / wishlist / account. Cart lives in the bottom bar, so it is not

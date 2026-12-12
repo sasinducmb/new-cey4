@@ -2,7 +2,12 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const orderApi = createApi({
   reducerPath: 'orderApi',
-  baseQuery: fetchBaseQuery({ baseUrl: process.env.REACT_APP_BACKEND_URL }), // Adjust the base URL to your API
+  // Cookies are sent so the server can attach signed-in users to their orders
+  // and show them their full order details.
+  baseQuery: fetchBaseQuery({
+    baseUrl: process.env.REACT_APP_BACKEND_URL,
+    credentials: "include",
+  }),
   endpoints: (builder) => ({
     createOrder: builder.mutation({
       query: (order) => ({

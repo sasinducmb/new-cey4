@@ -155,9 +155,13 @@ const Checkout = () => {
       user: user?._id,
       items: orderItems.map((item) => ({
         product: item._id,
+        variation: item.selectedVariation?._id,
         quantity: item.quantity,
       })),
+      // The server re-prices the order from the database; this is only used
+      // to flag a mismatch (e.g. a price changed while the item sat in the cart).
       overallTotal: totals.total,
+      deliveryOption,
       billingInfo: customerDetails,
       deliveryInfo: deliveryDetails,
     };
@@ -200,8 +204,8 @@ const Checkout = () => {
       }
 
       const stripe = await loadStripe(process.env.REACT_APP_STRIP_PK);
+      // The amount charged is the order total stored on the server.
       const paymentIdResponse = await createPaymentSession({
-        overallTotal: orderData.overallTotal,
         orderId: response.orderId,
       }).unwrap();
 
@@ -220,9 +224,10 @@ const Checkout = () => {
     } catch (err) {
       setSubmitting(false);
       console.error("Failed to create order:", err);
-      cogoToast.error("Something went wrong. Please try again.", {
-        position: "bottom-left",
-      });
+      cogoToast.error(
+        err?.data?.message || "Something went wrong. Please try again.",
+        { position: "bottom-left" }
+      );
     }
   };
 

@@ -109,7 +109,8 @@ const EmailVerification = () => {
     setLoading(true);
 
     try {
-      const response = await verifyEmail({ code }).unwrap();
+      // Sending the email scopes the code to this account on the server.
+      const response = await verifyEmail({ code, email }).unwrap();
       if (response.message) {
         setLoading(false);
         setVerified(true);

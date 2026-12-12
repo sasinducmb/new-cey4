@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { sanitizeHtml } from "../../helpers/sanitize-html";
 
 /* Rows are hidden when the backend has no value for them. Booleans and
    the "true"/"false" strings the API sends read better as Yes / No. */
@@ -95,9 +96,9 @@ const ProductTabs = ({ product, activeTab, onTabChange, reviewCount }) => {
           aria-labelledby="c4pdp-tab-description"
         >
           {product.fullDescription ? (
-            <div dangerouslySetInnerHTML={{ __html: product.fullDescription }} />
+            <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.fullDescription) }} />
           ) : product.shortDescription ? (
-            <div dangerouslySetInnerHTML={{ __html: product.shortDescription }} />
+            <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.shortDescription) }} />
           ) : (
             <p className="c4pdp__muted">No description available.</p>
           )}

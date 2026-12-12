@@ -37,9 +37,9 @@ function ReturnStatus() {
   const baseURL = process.env.REACT_APP_BACKEND_URL;
 
   /*
-   * There is no get-one-refund route, so the page reads the existing
-   * `/refund/allrefunds` list and matches the reference the customer typed —
-   * either their return ID or the order ID it was raised against.
+   * Looks up returns by the reference the customer typed — either their
+   * return ID or the order ID it was raised against. The server only
+   * returns matching requests.
    */
   const lookup = async (value) => {
     if (!value) return;
@@ -49,13 +49,11 @@ function ReturnStatus() {
     setLookupError("");
     setReference(value);
     try {
-      const response = await axios.get(`${baseURL}/refund/allrefunds`);
-      const all = Array.isArray(response.data) ? response.data : [];
-      const matches = all.filter(
-        (refund) =>
-          String(refund._id) === value ||
-          String(refund.orderId?._id || refund.orderId) === value
+      const response = await axios.get(
+        `${baseURL}/refund/status/${encodeURIComponent(value)}`,
+        { withCredentials: true }
       );
+      const matches = Array.isArray(response.data) ? response.data : [];
 
       setRefunds(matches);
       if (!matches.length) {

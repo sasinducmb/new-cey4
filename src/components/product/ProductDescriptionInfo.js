@@ -7,6 +7,7 @@ import Rating from "./sub-components/ProductRating";
 import { addToCart } from "../../store/slices/cart-slice";
 import { addToWishlist } from "../../store/slices/wishlist-slice";
 import { addToCompare } from "../../store/slices/compare-slice";
+import { sanitizeHtml } from "../../helpers/sanitize-html";
 
 const ProductDescriptionInfo = ({
   product,
@@ -220,7 +221,7 @@ const ProductDescriptionInfo = ({
       <div className="pro-details-list">
         <p
           style={{ textAlign: "justify" }}
-          dangerouslySetInnerHTML={{ __html: product.shortDescription }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.shortDescription) }}
         ></p>
       </div>
 

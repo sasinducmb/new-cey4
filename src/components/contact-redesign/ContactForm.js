@@ -47,7 +47,6 @@ const ContactForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
     // Here you would normally handle the form submission
     alert("Message sent successfully!");
     // Reset form

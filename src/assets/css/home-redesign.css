@@ -209,6 +209,41 @@
 .c4hero__dot:hover { background: rgba(255, 255, 255, 0.75); }
 .c4hero__dot.is-active { background: #fff; width: 22px; border-radius: 5px; }
 
+/* Image-banner slides: the artwork carries its own copy and button, so the
+   picture fills the band edge to edge at its native 3:1 ratio. */
+.c4hero__banner {
+  display: block;
+  aspect-ratio: 2172 / 724;
+  background: var(--c4h-green-deep);
+}
+.c4hero__banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.c4hero__banner:focus-visible {
+  outline: 3px solid #cfe8a8;
+  outline-offset: -6px;
+}
+/* Dots sit in a small pill at the bottom-right, clear of the banners'
+   own "Shop Now" buttons. */
+.c4hero__dotbar {
+  left: auto;
+  right: clamp(12px, 2vw, 32px);
+  bottom: clamp(8px, 1.4vw, 20px);
+}
+.c4hero__dots {
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+@media (max-width: 575px) {
+  .c4hero__dots { padding: 4px 7px; gap: 6px; }
+  .c4hero__dot { width: 7px; height: 7px; }
+  .c4hero__dot.is-active { width: 16px; }
+}
+
 /* Visible keyboard focus across the hero controls */
 .c4hero__dot:focus-visible,
 .c4hero__arrow:focus-visible,
@@ -1060,8 +1095,6 @@
   .c4hero__text { margin-left: auto; margin-right: auto; }
   .c4hero__media { align-self: auto; }
   .c4hero__media img { max-height: 220px; }
-  .c4hero__dotbar { position: static; bottom: auto; padding: 14px 0 18px; }
-  .c4hero__dots { justify-content: center; }
   .c4hero__arrow { display: none; }
   /* Single-column tiles get very wide — cap the artwork so the name and the
      image stay visually paired instead of drifting to opposite edges. */
