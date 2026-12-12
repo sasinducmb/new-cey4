@@ -62,7 +62,8 @@ function Refund() {
     setFormError("");
     try {
       const response = await axios.get(
-        `${baseURL}/refund/getrefundorders/${orderId}`
+        `${baseURL}/refund/getrefundorders/${encodeURIComponent(orderId)}`,
+        { withCredentials: true }
       );
       setOrder(response.data);
       setSelectedProduct("");

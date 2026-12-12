@@ -64,8 +64,6 @@ const MyAccount = () => {
 
   // Handle form submission
 
-  console.log(formData);
-  console.log(data.user._id);
   // Toggle edit mode
   const handleEditClick = async () => {
     if (isEditing) {

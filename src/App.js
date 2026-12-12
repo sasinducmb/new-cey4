@@ -424,6 +424,10 @@ const App = () => {
               path={process.env.PUBLIC_URL + "/reset-password"}
               element={<ResetPassword />}
             />
+            <Route
+              path={process.env.PUBLIC_URL + "/reset-password/:token"}
+              element={<ResetPassword />}
+            />
 
             <Route path={process.env.PUBLIC_URL + "/cart"} element={<Cart />} />
             <Route

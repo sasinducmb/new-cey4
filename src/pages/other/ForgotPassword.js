@@ -1,22 +1,24 @@
 import React, { Fragment, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import cogoToast from "cogo-toast";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import AuthField from "../../components/auth/AuthField";
+import { useForgotPasswordMutation } from "../../store/slices/user-slice";
 
 const ILLUSTRATION = process.env.PUBLIC_URL + "/assets/img/auth/forgot-lock.png";
 
 /*
- * Forgot Password — front-end experience only.
- * There is no password-reset endpoint on the backend yet, so submitting the
- * form reveals a "reset link sent" confirmation state without making a network
- * request. Wire handleSend() to the real endpoint once it exists.
+ * Forgot Password — POST /user/forgot-password. The backend answers the same
+ * way whether or not the email is registered, so the confirmation is shown
+ * on any successful response.
  */
 const ForgotPassword = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [cooldown, setCooldown] = useState(0);
+  const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
 
   useEffect(() => {
     if (cooldown <= 0) return undefined;
@@ -24,10 +26,23 @@ const ForgotPassword = () => {
     return () => clearInterval(t);
   }, [cooldown]);
 
+  const sendLink = async () => {
+    try {
+      await forgotPassword(email.trim()).unwrap();
+      setSent(true);
+      setCooldown(60);
+    } catch (error) {
+      cogoToast.error(
+        error?.data?.message || "Could not send the reset link. Please try again.",
+        { position: "top-right" }
+      );
+    }
+  };
+
   const handleSend = (e) => {
     e.preventDefault();
-    setSent(true);
-    setCooldown(60);
+    if (isLoading || cooldown > 0) return;
+    sendLink();
   };
 
   return (
@@ -74,7 +89,11 @@ const ForgotPassword = () => {
                   />
 
                   <div className="c4auth-btn-stack" style={{ marginTop: 6 }}>
-                    <button type="submit" className="c4auth-btn c4auth-btn--primary">
+                    <button
+                      type="submit"
+                      className="c4auth-btn c4auth-btn--primary"
+                      disabled={isLoading || cooldown > 0}
+                    >
                       Send Reset Link
                     </button>
                     <button
@@ -114,7 +133,7 @@ const ForgotPassword = () => {
                       ) : (
                         <span
                           className="c4auth-link"
-                          onClick={() => setCooldown(60)}
+                          onClick={sendLink}
                         >
                           Resend link
                         </span>

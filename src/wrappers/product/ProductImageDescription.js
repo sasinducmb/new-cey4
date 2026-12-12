@@ -8,6 +8,7 @@ import ProductDescriptionInfo from "../../components/product/ProductDescriptionI
 import ProductImageGallerySideThumb from "../../components/product/ProductImageGallerySideThumb";
 import ProductImageFixed from "../../components/product/ProductImageFixed";
 import { useGetUserProfileQuery } from "../../store/slices/user-slice";
+import { sanitizeHtml } from "../../helpers/sanitize-html";
 const ProductImageDescription = ({
   spaceTopClass,
   spaceBottomClass,
@@ -61,7 +62,7 @@ const finalDiscountedPrice = +(
   const renderContent = () => {
     if (activeSection === "description") {
       return (
-        <div dangerouslySetInnerHTML={{ __html: product.fullDescription }} />
+        <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.fullDescription) }} />
       );
     } else if (activeSection === "specification") {
       return (

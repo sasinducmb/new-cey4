@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { getProductCartQuantity } from "../../helpers/product";
 import { addToCart } from "../../store/slices/cart-slice";
 import { addToWishlist } from "../../store/slices/wishlist-slice";
+import { sanitizeHtml } from "../../helpers/sanitize-html";
 
 /* Marketing copy — matches the free-delivery note used in the header. */
 const FREE_DELIVERY_OVER = 30;
@@ -244,7 +245,7 @@ const ProductPurchasePanel = ({
           {product.shortDescription ? (
             <div
               className="c4pdp__summary"
-              dangerouslySetInnerHTML={{ __html: product.shortDescription }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.shortDescription) }}
             />
           ) : null}
 

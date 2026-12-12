@@ -41,6 +41,20 @@ export const userApi = createApi({
         body: email,
       }),
     }),
+    forgotPassword: builder.mutation({
+      query: (email) => ({
+        url: "/user/forgot-password",
+        method: "POST",
+        body: { email },
+      }),
+    }),
+    resetPassword: builder.mutation({
+      query: ({ token, password }) => ({
+        url: `/user/reset-password/${encodeURIComponent(token)}`,
+        method: "POST",
+        body: { password },
+      }),
+    }),
     getUserProfile: builder.query({
       query: () => {
       
@@ -92,6 +106,8 @@ export const {
   useLoginMutation,
   useVerifyEmailMutation,
   useResendVerificationMutation,
+  useForgotPasswordMutation,
+  useResetPasswordMutation,
   useGetUserProfileQuery,
   useGetVariationQuery,
   useUpdateUserProfileMutation,

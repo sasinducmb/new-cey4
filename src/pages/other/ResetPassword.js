@@ -1,19 +1,21 @@
 import React, { Fragment, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import cogoToast from "cogo-toast";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import AuthField from "../../components/auth/AuthField";
+import { useResetPasswordMutation } from "../../store/slices/user-slice";
 
 const ILLUSTRATION = process.env.PUBLIC_URL + "/assets/img/auth/reset-phone.png";
 
 /*
- * Set New Password — front-end experience only.
- * No reset endpoint exists on the backend yet, so a valid submission simply
- * reveals a success state. Wire handleSubmit() to the real endpoint later.
+ * Set New Password — the emailed link is /reset-password/:token, and the
+ * form posts the new password to /user/reset-password/:token.
  */
 const ResetPassword = () => {
   const navigate = useNavigate();
+  const { token } = useParams();
+  const [resetPassword, { isLoading }] = useResetPasswordMutation();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [done, setDone] = useState(false);
@@ -30,15 +32,32 @@ const ResetPassword = () => {
   const strengthLabel = ["", "Weak", "Fair", "Good", "Strong", "Strong"][metCount];
   const allMet = reqs.every((r) => r.met);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isLoading) return;
     if (!allMet) {
       cogoToast.error("Please meet all password requirements.", {
         position: "top-right",
       });
       return;
     }
-    setDone(true);
+    if (!token) {
+      cogoToast.error("This reset link is invalid. Please request a new one.", {
+        position: "top-right",
+      });
+      return;
+    }
+    try {
+      await resetPassword({ token, password }).unwrap();
+      setPassword("");
+      setConfirm("");
+      setDone(true);
+    } catch (error) {
+      cogoToast.error(
+        error?.data?.message || "Could not reset your password. Please try again.",
+        { position: "top-right" }
+      );
+    }
   };
 
   return (
@@ -120,7 +139,7 @@ const ResetPassword = () => {
                     <button
                       type="submit"
                       className="c4auth-btn c4auth-btn--primary"
-                      disabled={!allMet}
+                      disabled={!allMet || isLoading}
                     >
                       Set New Password
                     </button>

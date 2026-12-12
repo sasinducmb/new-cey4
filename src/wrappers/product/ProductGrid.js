@@ -35,7 +35,6 @@ const ProductGrid = ({
   const chunkSize = isMobile ? 1 : 4;
   const productChunks = chunkArray(slicedProducts, chunkSize);
   
-  console.log(productChunks);
   return (
    
     <Carousel>
