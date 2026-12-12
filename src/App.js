@@ -1,5 +1,6 @@
 import { Suspense, lazy } from "react";
 import ScrollToTop from "./helpers/scroll-top";
+import ChristmasTheme from "./components/seasonal/ChristmasTheme";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import OrderStatus from "./pages/other/OrderStatus";
 import Terms from "./pages/other/Terms";
@@ -132,6 +133,8 @@ const COMING_SOON = process.env.REACT_APP_COMING_SOON === "true";
 const App = () => {
   return (
     <Router>
+      {/* festive styles + falling snow; switch off in config/seasonal.js */}
+      <ChristmasTheme />
       <ScrollToTop>
         <Suspense
           fallback={

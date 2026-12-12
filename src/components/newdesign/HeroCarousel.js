@@ -1,35 +1,31 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 
-const IMG = process.env.PUBLIC_URL + "/assets/img/home/hero-products.png";
+const IMG_DIR = process.env.PUBLIC_URL + "/assets/img/home/christmas";
+const SHOP_URL = process.env.PUBLIC_URL + "/shop-grid-standard";
 
 /*
- * Hero carousel — 3 slides.
- * Slide 1 mirrors the provided banner (Group 1597883289). Slides 2 & 3 reuse
- * the same product artwork with alternate taglines as placeholders; swap
- * `image` / copy here when the next slide artwork is provided.
+ * Hero carousel — 3 Christmas banners.
+ * Each banner already carries its own headline and "Shop Now" button in the
+ * artwork, so a slide is just the image, and the whole slide links to the
+ * shop. The alt text repeats the banner copy for screen readers and SEO.
+ * Images are 2172x724 (3:1); "-sm" copies (1100px) serve phones.
  */
 const SLIDES = [
   {
-    title: "Welcome to Cey4Hub",
-    subtitle: "Your Sustainable Shopping Destination",
-    text: "Discover Sustainability, Embrace Growth. Your Eco-Friendly Home for Conscious Shopping.",
-    image: IMG,
-    alt: "A collection of handcrafted clay, coir, wooden and woven eco-friendly homeware",
+    image: "slide-1",
+    label: "Eco-Friendly Christmas Gifts",
+    alt: "Cey4Hub Eco-Friendly Christmas Gifts: handmade, sustainable, locally made bags, wooden trays and coconut-shell homeware. Shop now.",
   },
   {
-    title: "Handcrafted With Care",
-    subtitle: "Ethically Made, Naturally Beautiful",
-    text: "Every piece is crafted by skilled artisans using renewable, earth-friendly materials.",
-    image: IMG,
-    alt: "Artisan-made vases, carvings, brushes and baskets made from natural materials",
+    image: "slide-2",
+    label: "Celebrate a Sustainable Christmas",
+    alt: "Celebrate a Sustainable Christmas: eco-friendly gifts, handmade crafts and conscious living essentials. Shop now.",
   },
   {
-    title: "From Nature To Your Home",
-    subtitle: "Eco-Friendly Living Made Simple",
-    text: "Shop clay, coir, and handmade essentials that are kind to the planet and built to last.",
-    image: IMG,
-    alt: "Clay pots, coir brushes and handmade homeware arranged together",
+    image: "slide-3",
+    label: "Handcrafted Gifts for a Greener Christmas",
+    alt: "Handcrafted Gifts for a Greener Christmas: hand-painted vases, coir, tote bags and brushes, sustainable and locally made. Shop now.",
   },
 ];
 
@@ -77,7 +73,7 @@ const HeroCarousel = () => {
       <section
         className="c4hero c4hero--full"
         aria-roledescription="carousel"
-        aria-label="Featured collections"
+        aria-label="Christmas collections"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -100,45 +96,23 @@ const HeroCarousel = () => {
                   aria-label={`${i + 1} of ${count}`}
                   aria-hidden={!isActive}
                 >
-                  <div className="c4wide c4wide--hero">
-                    <div className="c4hero__inner">
-                      <div className="c4hero__content">
-                        <p className="c4hero__eyebrow">{slide.subtitle}</p>
-                        <h1 className="c4hero__title">{slide.title}</h1>
-                        <p className="c4hero__text">{slide.text}</p>
-                        <Link
-                          className="c4hero__btn"
-                          to={process.env.PUBLIC_URL + "/shop-grid-standard"}
-                          tabIndex={isActive ? 0 : -1}
-                        >
-                          Shop Now
-                          <svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.4"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M5 12h13M13 6l6 6-6 6" />
-                          </svg>
-                        </Link>
-                      </div>
-                      <div className="c4hero__media">
-                        <img
-                          src={slide.image}
-                          alt={isActive ? slide.alt : ""}
-                          width="1400"
-                          height="549"
-                          loading={i === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                        />
-                      </div>
-                    </div>
-                  </div>
+                  <Link
+                    className="c4hero__banner"
+                    to={SHOP_URL}
+                    tabIndex={isActive ? 0 : -1}
+                  >
+                    <img
+                      src={`${IMG_DIR}/${slide.image}.jpg`}
+                      srcSet={`${IMG_DIR}/${slide.image}-sm.jpg 1100w, ${IMG_DIR}/${slide.image}.jpg 2172w`}
+                      sizes="100vw"
+                      alt={slide.alt}
+                      width="2172"
+                      height="724"
+                      loading={i === 0 ? "eager" : "lazy"}
+                      fetchpriority={i === 0 ? "high" : undefined}
+                      decoding="async"
+                    />
+                  </Link>
                 </div>
               );
             })}
@@ -187,20 +161,18 @@ const HeroCarousel = () => {
         </button>
 
         <div className="c4hero__dotbar">
-          <div className="c4wide c4wide--hero">
-            <div className="c4hero__dots" role="tablist" aria-label="Choose slide">
+          <div className="c4hero__dots" role="tablist" aria-label="Choose slide">
               {SLIDES.map((slide, i) => (
                 <button
                   key={i}
                   type="button"
                   role="tab"
                   className={`c4hero__dot${i === index ? " is-active" : ""}`}
-                  aria-label={slide.title}
+                  aria-label={slide.label}
                   aria-selected={i === index}
                   onClick={() => goTo(i)}
                 />
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </section>

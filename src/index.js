@@ -29,6 +29,7 @@ import "./assets/css/contact-redesign.css";
 import "./assets/css/cart-drawer.css";
 import "./assets/css/mobile.css";
 import "./assets/css/image-protection.css";
+import "./assets/css/christmas.css";
 import "./i18n";
 
 
